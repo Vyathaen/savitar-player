@@ -1,0 +1,32 @@
+{
+  "id": "wood",
+  "name": "Wood",
+  "look": {
+    "material": "wood",
+    "icons": "burn"
+  },
+  "colors": {
+    "background": "#140E09",
+    "titleBar": "#1A120C",
+    "videoBackground": "#0B0705",
+    "surface": "#1F150E",
+    "surfaceAlt": "#281B12",
+    "surfaceRaised": "#332317",
+    "surfaceSunken": "#17100A",
+    "control": "#291B12",
+    "hover": "#382617",
+    "pressed": "#43301E",
+    "border": "#4A3522",
+    "borderSoft": "#2C1F15",
+    "text": "#F6EEE2",
+    "textMuted": "#BFA98D",
+    "textDim": "#8C7860",
+    "accent": "#C4742C",
+    "gold": "#E8C068",
+    "success": "#7FA85B",
+    "warning": "#E0A54A",
+    "danger": "#D65745",
+    "liveSurface": "#3A2018",
+    "watchSurface": "#2B1E14"
+  }
+}

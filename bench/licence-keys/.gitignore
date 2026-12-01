@@ -1,0 +1,5 @@
+# The licence signing key lives here on your machine only: it is the whole
+# business, and it must never be committed or shipped. Everything in this
+# folder is ignored except this file.
+*
+!.gitignore

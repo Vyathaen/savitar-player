@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Download — Savitar Player 0.60.85</title>
+<meta name="description" content="Download Savitar Player 0.60.85: installer and portable zip, with their sizes and SHA-256, what Windows will say about the signature, and what your PC needs.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#08070b">
+<link rel="icon" href="../assets/favicon.ico" sizes="any">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">
+      <img src="/assets/savitar.png" alt="" width="34" height="34" class="mark">
+      <span class="word"><b>SAVITAR</b><span>PLAYER</span></span>
+    </a>
+    <nav class="site-nav">
+      <a class="hide-sm" href="/picture/">The picture</a>
+      <a class="here" href="/download/">Download</a>
+      <a href="/changelog/">Changelog</a>
+      <a class="hide-sm" href="https://discord.gg/g5HzuXYPAs">Community</a>
+      <a class="hide-sm" href="https://github.com/Vyathaen/savitar-player-reports/issues">Report a bug</a>
+      <a class="support" href="https://ko-fi.com/savitarmedia" data-goatcounter-click="support/ko-fi">Support</a>
+      <a class="cta" href="#files">Get latest version</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="page-head">
+    <div class="wrap">
+      <span class="eyebrow">Beta 0.60.85 · 1 December 2026</span>
+      <h1>Download Savitar Player</h1>
+      <p>
+        Two forms of the same build. The installer is the normal one; the zip is portable and
+        needs no installation. This page is one version at a time.
+      </p>
+    </div>
+  </section>
+
+  <section id="files" style="padding-top:0;border-top:0">
+    <div class="wrap">
+      <div class="files">
+        <article class="file primary">
+          <span class="kind">Recommended</span>
+          <h2>Installer</h2>
+          <span class="name">SavitarPlayer-0.60.85-setup.exe</span>
+          <div class="row"><span>204 MB</span><span>213,888,203 bytes</span></div>
+          <a class="btn btn-primary" href="/files/SavitarPlayer-0.60.85-setup.exe"
+             data-goatcounter-click="download/installer">Download the installer</a>
+        </article>
+        <article class="file">
+          <span class="kind">Portable</span>
+          <h2>Zip</h2>
+          <span class="name">SavitarPlayer-0.60.85-win-x64.zip</span>
+          <div class="row"><span>282 MB</span><span>295,339,002 bytes</span></div>
+          <a class="btn btn-ghost" href="/files/SavitarPlayer-0.60.85-win-x64.zip"
+             data-goatcounter-click="download/zip">Download the zip</a>
+        </article>
+      </div>
+
+      <p class="note">
+        Both files are listed in <a href="/files/SHA256SUMS.txt">SHA256SUMS.txt</a> beside them.
+        Check the hash before you run anything — the next section says how.
+      </p>
+      <p class="note">
+        What this build changed, and every build before it, is in the
+        <a href="/changelog/">changelog</a> — one entry per release with its date and its files.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="warn">
+        <h2>This download is not signed</h2>
+        <p>
+          No code-signing certificate is used, so Windows SmartScreen will warn you the first time
+          you run the installer or the player: the dialog says the publisher is unknown and offers
+          <i>Don't run</i>. That warning is accurate about the file being unsigned. It says nothing
+          about what the program does.
+        </p>
+        <p>
+          Do not click through it blind. Check the hash first. In PowerShell, in the folder you
+          downloaded to:
+        </p>
+        <pre><code>Get-FileHash .\SavitarPlayer-0.60.85-setup.exe -Algorithm SHA256</code></pre>
+        <p style="margin-top:1rem">
+          The value must match the line below character for character. If it does not, the download
+          is not the file published here — delete it and download again.
+        </p>
+      </div>
+
+      <div class="prose">
+        <h2>Checksums</h2>
+        <p><b>Installer</b> — <code class="hash">A333D6EC94326E3E7A96B71670B5F3B67B1380F715BFBED187D0C95993CA4289</code></p>
+        <p><b>Zip</b> — <code class="hash">1AD4485D2CCD1CFD22839FBF7948735D8ED568523E546501285B32FDFCE3E276</code></p>
+        <p>From a shell with <code>sha256sum</code>, <code>sha256sum -c SHA256SUMS.txt</code> checks both at once.</p>
+
+        <h2>What the installer does</h2>
+        <p>
+          It installs for the current user by default, into
+          <code>%LOCALAPPDATA%\Programs\SavitarPlayer</code>, and needs no administrator password.
+          The first page offers <i>Install for all users</i> instead, which asks for elevation once
+          and installs into <code>C:\Program Files\SavitarPlayer</code>.
+        </p>
+        <p>
+          Your settings, log, shaders, dumps and downloaded packs live in
+          <code>%LOCALAPPDATA%\SavitarPlayer</code> either way, so uninstalling never takes them
+          with it. It writes a Start Menu entry and an optional desktop shortcut, and registers no
+          file associations of its own — the player registers those on its first launch, for the
+          current user only.
+        </p>
+
+        <h2>The zip</h2>
+        <p>
+          Unpack it anywhere and run <code>SavitarPlayer.exe</code>. There is nothing to install,
+          and the same <code>%LOCALAPPDATA%\SavitarPlayer</code> folder holds its data.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <h2>What your PC needs</h2>
+        <p>Outside this list the player is not promised to work.</p>
+      </div>
+      <ul class="plain">
+        <li><b>Windows 11, or Windows 10 64-bit.</b> x64 only; ARM64 Windows is not supported.</li>
+        <li><b>A GPU with DirectX 11 support</b> and a current driver.</li>
+        <li><b>8 GB of RAM.</b></li>
+        <li><b>About 700 MB of free disk space</b> (662 MB as published), plus room for whatever you export.</li>
+      </ul>
+      <p style="color:var(--muted);margin-top:1.4rem">Optional, and only if you want the feature:</p>
+      <ul class="plain">
+        <li>
+          <b>Quality frame generation:</b> Vulkan 1.2 or newer runs the bundled engine. The
+          alternative PyTorch runtime is a compute pack downloaded from inside the player when you
+          ask for it — 1.6 GB on AMD, 1.9 GB on NVIDIA. Nothing downloads unless you press that button.
+        </li>
+        <li><b>Automatic subtitles and translation:</b> a 0.74 GB pack, also fetched on request. It runs on the CPU.</li>
+        <li>
+          <b>Export:</b> NVENC, AMF or Quick Sync makes it faster. It is not required — without one
+          the encode runs on the CPU. Either way, leave disk space at least the size of the finished
+          file.
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="prose">
+        <h2>What it does with your data</h2>
+        <p>
+          No account, no analytics, no cookies, no telemetry. The player touches the network only
+          when you ask it to: opening a stream address you pasted, fetching a language pack from the
+          button in Preferences, downloading one of the optional packs above, or hosting or joining a
+          watch party on your own network. Your files stay on your PC.
+        </p>
+
+        <h2>Terms</h2>
+        <p>
+          <code>LICENSE.txt</code>, version 5, ships beside <code>SavitarPlayer.exe</code> and is the
+          whole agreement: free use of every feature, nothing sold, and what a copy supplied free of
+          charge can expect. It is also readable from Preferences → ABOUT.
+        </p>
+        <p>
+          Something wrong? The title bar's <b>Report a bug</b> button copies the build and the log
+          with your file names already removed, then opens the community server. Nothing about you
+          leaves the machine.
+        </p>
+      </div>
+      <div class="actions" style="margin-top:2rem">
+        <a class="btn btn-ghost" href="https://discord.gg/g5HzuXYPAs">Community</a>
+        <a class="btn btn-ghost" href="https://github.com/Vyathaen/savitar-player-reports/issues">Known reports</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div class="grow">
+    <a class="brand" href="/">
+      <img src="/assets/savitar.png" alt="" width="28" height="28" class="mark">
+      <span class="word"><b>SAVITAR</b><span>PLAYER</span></span>
+    </a>
+        <p>Beta 0.60.85 · licence version 5 · Windows 10 &amp; 11, x64 only.</p>
+      </div>
+      <div class="links">
+        <a class="hide-sm" href="/picture/">The picture</a>
+        <a href="/download/">Download</a>
+        <a href="/changelog/">Changelog</a>
+        <a href="https://discord.gg/g5HzuXYPAs">Community</a>
+        <a href="https://github.com/Vyathaen/savitar-player-reports/issues">Report a bug</a>
+        <a href="https://ko-fi.com/savitarmedia" data-goatcounter-click="support/ko-fi">Tip</a>
+      </div>
+    </div>
+  </div>
+  <script data-goatcounter="https://savitarmedia.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</footer>
+
+</body>
+</html>

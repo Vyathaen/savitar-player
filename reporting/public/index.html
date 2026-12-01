@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Savitar Reports</title>
+<style>
+  :root {
+    --bg: #0d0f11;
+    --panel: #14181c;
+    --panel-2: #1a1f24;
+    --line: #262d34;
+    --text: #e6eaee;
+    --muted: #8b959f;
+    --accent: #63c8ff;
+    --new: #ffb454;
+    --triaged: #63c8ff;
+    --fixed: #6ee7a8;
+    --wontfix: #8b959f;
+    --duplicate: #b48bff;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    background: var(--bg); color: var(--text);
+    font: 13px/1.5 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+    overflow: hidden;
+  }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  input, textarea { font: inherit; color: inherit; background: var(--panel-2);
+    border: 1px solid var(--line); border-radius: 8px; padding: 9px 11px; width: 100%; }
+  input:focus, textarea:focus { outline: 1px solid var(--accent); border-color: var(--accent); }
+
+  #login { display: none; place-items: center; height: 100%; padding: 24px; }
+  #login .card { width: 340px; background: var(--panel); border: 1px solid var(--line);
+    border-radius: 14px; padding: 22px; display: grid; gap: 12px; }
+  h1 { font-size: 16px; font-weight: 600; margin: 0; letter-spacing: .2px; }
+  .sub { color: var(--muted); font-size: 12px; }
+
+  #app { display: none; height: 100%; grid-template-rows: auto 1fr; }
+  header { display: flex; align-items: center; gap: 8px; padding: 10px 14px;
+    border-bottom: 1px solid var(--line); background: var(--panel); }
+  header .grow { flex: 1; }
+  .chip { padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line);
+    color: var(--muted); font-size: 12px; display: inline-flex; gap: 6px; align-items: center; }
+  .chip.on { color: var(--text); border-color: var(--accent); background: #14242e; }
+  .chip b { color: var(--text); font-weight: 600; }
+
+  main { display: grid; grid-template-columns: 360px 1fr; min-height: 0; }
+  #list { border-right: 1px solid var(--line); overflow-y: auto; min-height: 0; }
+  .row { padding: 11px 14px; border-bottom: 1px solid #1b2126; cursor: pointer; display: grid; gap: 3px; }
+  .row:hover { background: var(--panel); }
+  .row.on { background: #16222a; box-shadow: inset 2px 0 0 var(--accent); }
+  .row .top { display: flex; gap: 8px; align-items: center; }
+  .row .meta { color: var(--muted); font-size: 11.5px; }
+  .row .desc { color: #cdd5db; font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+  .badge { font-size: 10.5px; text-transform: uppercase; letter-spacing: .5px; padding: 2px 7px;
+    border-radius: 6px; border: 1px solid var(--line); color: var(--muted); }
+  .shot-mark { margin-left: auto; font-size: 11px; color: var(--muted); }
+
+  #detail { overflow-y: auto; padding: 20px 22px 60px; min-height: 0; }
+  #detail .head { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 6px; }
+  #detail h2 { font-size: 17px; margin: 0; font-weight: 600; }
+  #detail .quote { white-space: pre-wrap; background: var(--panel); border: 1px solid var(--line);
+    border-radius: 10px; padding: 13px 14px; margin: 12px 0 16px; font-size: 13.5px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px 18px;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin-bottom: 16px; }
+  .kv { display: grid; gap: 1px; }
+  .kv .k { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .4px; }
+  .kv .v { font-size: 12.5px; word-break: break-word; }
+  section { margin-bottom: 16px; }
+  section > .bar { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+  section > .bar h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .6px;
+    color: var(--muted); margin: 0; font-weight: 600; }
+  pre { background: #0b0d0f; border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px;
+    margin: 0; overflow: auto; max-height: 340px; font: 11.5px/1.55 "Cascadia Mono", Consolas, monospace;
+    color: #c8d2da; white-space: pre-wrap; word-break: break-word; }
+  img.shot { max-width: 100%; border-radius: 10px; border: 1px solid var(--line); cursor: zoom-in; display: block; }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; position: sticky; bottom: 0;
+    background: linear-gradient(transparent, var(--bg) 30%); padding: 14px 0 0; }
+  .btn { padding: 8px 14px; border-radius: 9px; border: 1px solid var(--line); background: var(--panel-2); }
+  .btn:hover { border-color: #3a4550; }
+  .btn.primary { background: #0f3a4d; border-color: #1d6b8c; color: #d8f3ff; }
+  .btn.good { background: #10331f; border-color: #23663d; color: #d7ffe6; }
+  .empty { color: var(--muted); padding: 26px 18px; text-align: center; }
+  .hint { color: var(--muted); font-size: 11.5px; }
+  #toast { position: fixed; right: 16px; bottom: 16px; background: var(--panel-2);
+    border: 1px solid var(--line); border-radius: 9px; padding: 9px 13px; display: none; }
+</style>
+</head>
+<body>
+
+<div id="login">
+  <form class="card" id="loginForm">
+    <h1>Savitar Reports</h1>
+    <div class="sub">The inbox is private. Paste the admin token set for this deployment.</div>
+    <input type="password" id="token" placeholder="Admin token" autocomplete="current-password" required>
+    <button class="btn primary" type="submit">Sign in</button>
+    <div class="sub" id="loginNote"></div>
+  </form>
+</div>
+
+<div id="app">
+  <header>
+    <h1>Savitar Reports</h1>
+    <span class="grow"></span>
+    <button class="chip on" data-filter="">All <b id="c-all">0</b></button>
+    <button class="chip" data-filter="new">New <b id="c-new">0</b></button>
+    <button class="chip" data-filter="triaged">Triaged <b id="c-triaged">0</b></button>
+    <button class="chip" data-filter="fixed">Fixed <b id="c-fixed">0</b></button>
+    <button class="btn" id="nextNew">Next new</button>
+    <button class="btn" id="refresh">Refresh</button>
+    <button class="btn" id="logout">Sign out</button>
+  </header>
+  <main>
+    <div id="list"><div class="empty">Loading…</div></div>
+    <div id="detail"><div class="empty">Pick a report. <span class="hint">j / k move, Enter opens, t triaged, f fixed.</span></div></div>
+  </main>
+</div>
+
+<div id="toast"></div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+let state = { reports: [], counts: {}, filter: "", current: null, rows: [] };
+
+function toast(text) {
+  const el = $("toast");
+  el.textContent = text;
+  el.style.display = "block";
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => (el.style.display = "none"), 2600);
+}
+
+async function api(path, options = {}) {
+  const response = await fetch(path, {
+    credentials: "same-origin",
+    ...options,
+    headers: { "content-type": "application/json", "x-sr": "1", ...(options.headers || {}) },
+  });
+  if (response.status === 401) { showLogin(); throw new Error("not signed in"); }
+  const body = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(body.error || response.status);
+  return body;
+}
+
+function showLogin(note = "") {
+  $("app").style.display = "none";
+  $("login").style.display = "grid";
+  $("loginNote").textContent = note;
+}
+
+async function boot() {
+  try {
+    const session = await (await fetch("/api/session", { credentials: "same-origin" })).json();
+    if (!session.configured) return showLogin("No admin token is set for this deployment yet.");
+    if (!session.signedIn) return showLogin();
+    $("login").style.display = "none";
+    $("app").style.display = "grid";
+    await load();
+  } catch (error) {
+    showLogin(String(error.message || error));
+  }
+}
+
+$("loginForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  try {
+    await api("/api/login", { method: "POST", body: JSON.stringify({ token: $("token").value }) });
+    $("token").value = "";
+    boot();
+  } catch (error) {
+    $("loginNote").textContent = error.message === "wrong token" ? "That token is not right." : String(error.message);
+  }
+});
+
+$("logout").addEventListener("click", async () => {
+  await api("/api/logout", { method: "POST" }).catch(() => {});
+  location.reload();
+});
+
+$("refresh").addEventListener("click", () => load(true));
+$("nextNew").addEventListener("click", () => openNextNew());
+
+document.querySelectorAll(".chip[data-filter]").forEach((chip) =>
+  chip.addEventListener("click", () => {
+    state.filter = chip.dataset.filter;
+    document.querySelectorAll(".chip[data-filter]").forEach((c) => c.classList.toggle("on", c === chip));
+    load();
+  }));
+
+function timeAgo(stamp) {
+  const seconds = Math.max(1, Math.round((Date.now() - stamp) / 1000));
+  if (seconds < 60) return seconds + " s ago";
+  if (seconds < 3600) return Math.round(seconds / 60) + " min ago";
+  if (seconds < 86400) return Math.round(seconds / 3600) + " h ago";
+  return Math.round(seconds / 86400) + " d ago";
+}
+
+const colour = (status) => ({ new: "var(--new)", triaged: "var(--triaged)", fixed: "var(--fixed)",
+  wontfix: "var(--wontfix)", duplicate: "var(--duplicate)" }[status] || "var(--muted)");
+
+// The public tracker. Publishing is the owner's act, not the reporter's: the
+// report itself was anonymous, and this opens a prefilled new-issue page in the
+// browser the dashboard is already signed in to - so the Worker holds no token,
+// the player holds no token, and no account is made for anyone. Empty means the
+// button is not drawn at all.
+const REPORT_REPO = "Vyathaen/savitar-player-reports";
+
+function issueTitle(report) {
+  const firstLine = (report.description || "").split(/\r?\n/)[0].trim();
+  const clipped = firstLine.length > 88 ? firstLine.slice(0, 85).trimEnd() + "…" : firstLine;
+  return clipped ? `[${report.version}] ${clipped}` : `[${report.version}] Crash report`;
+}
+
+function issueUrl(report, note) {
+  const lines = [
+    report.description || "",
+    "",
+    `- version: ${report.version}${report.stage ? ` (${report.stage})` : ""}`,
+    `- platform: ${report.platform || "unknown"}`,
+    `- gpu: ${report.gpu || "unknown"}`,
+    `- inbox: #${report.id}`,
+  ];
+  if ((note || "").trim()) lines.push("", "From triage: " + note.trim());
+  lines.push(
+    "",
+    `<!-- savitar-report:${report.id} -->`,
+    "",
+    "The log, diagnostics and any screenshot are in the inbox. Press Copy on each pane and paste them inside this block.",
+    "",
+    "<details><summary>Log and diagnostics</summary>",
+    "",
+    "```",
+    "",
+    "```",
+    "",
+    "</details>",
+  );
+  const params = new URLSearchParams({
+    title: issueTitle(report),
+    body: lines.join("\n").slice(0, 6000),
+    labels: "bug",
+  });
+  return `https://github.com/${REPORT_REPO}/issues/new?${params}`;
+}
+
+// What the prefilled issue cannot carry goes on the clipboard: a full log is a
+// few kilobytes and a URL that size is refused by the browser long before the
+// tracker sees it.
+function publishDetails(report) {
+  return [
+    `Savitar Player ${report.version}${report.stage ? " · " + report.stage : ""}`,
+    `report #${report.id}`,
+    `platform: ${report.platform || "unknown"}`,
+    `gpu: ${report.gpu || "unknown"}`,
+    "",
+    "--- description ---",
+    report.description || "",
+    "",
+    "--- settings ---",
+    report.settings || "",
+    "",
+    "--- log ---",
+    report.log || "",
+    "",
+    "--- diagnostics ---",
+    report.diagnostics || "",
+  ].join("\n");
+}
+
+function renderList() {
+  const list = $("list");
+  list.textContent = "";
+  state.rows = [];
+  if (!state.reports.length) {
+    const empty = document.createElement("div");
+    empty.className = "empty";
+    empty.textContent = state.filter ? "Nothing in this bucket." : "No reports yet. The button in the player sends the first one.";
+    list.append(empty);
+    return;
+  }
+  for (const report of state.reports) {
+    const row = document.createElement("div");
+    row.className = "row" + (state.current === report.id ? " on" : "");
+    row.dataset.id = report.id;
+    const top = document.createElement("div");
+    top.className = "top";
+    const dot = document.createElement("span");
+    dot.className = "dot";
+    dot.style.background = colour(report.status);
+    const badge = document.createElement("span");
+    badge.className = "badge";
+    badge.textContent = report.status;
+    const version = document.createElement("span");
+    version.className = "meta";
+    version.textContent = report.version + (report.stage === "dev build" ? " dev" : "");
+    top.append(dot, badge, version);
+    if (report.shot) {
+      const mark = document.createElement("span");
+      mark.className = "shot-mark";
+      mark.textContent = "shot";
+      top.append(mark);
+    }
+    const desc = document.createElement("div");
+    desc.className = "desc";
+    desc.textContent = report.description;
+    const meta = document.createElement("div");
+    meta.className = "meta";
+    meta.textContent = timeAgo(report.created_at) + (report.platform ? " · " + report.platform : "");
+    row.append(top, desc, meta);
+    row.addEventListener("click", () => select(report.id));
+    list.append(row);
+    state.rows.push(report.id);
+  }
+}
+
+async function load(keepSelection = false) {
+  const query = state.filter ? "?status=" + encodeURIComponent(state.filter) : "";
+  const data = await api("/api/reports" + query);
+  state.reports = data.reports || [];
+  state.counts = Object.fromEntries((data.counts || []).map((c) => [c.status, c.n]));
+  const total = Object.values(state.counts).reduce((a, b) => a + b, 0);
+  $("c-all").textContent = total;
+  for (const status of ["new", "triaged", "fixed"]) $(`c-${status}`).textContent = state.counts[status] || 0;
+  if (!keepSelection && (!state.current || !state.reports.some((r) => r.id === state.current))) {
+    state.current = state.reports[0]?.id || null;
+    if (state.current) await select(state.current);
+    else $("detail").innerHTML = '<div class="empty">Nothing here yet.</div>';
+  }
+  renderList();
+}
+
+function field(k, v) {
+  const box = document.createElement("div");
+  box.className = "kv";
+  const key = document.createElement("div");
+  key.className = "k";
+  key.textContent = k;
+  const val = document.createElement("div");
+  val.className = "v";
+  val.textContent = v || "—";
+  box.append(key, val);
+  return box;
+}
+
+function pane(title, text) {
+  const section = document.createElement("section");
+  const bar = document.createElement("div");
+  bar.className = "bar";
+  const h = document.createElement("h3");
+  h.textContent = title;
+  const copy = document.createElement("button");
+  copy.className = "btn";
+  copy.textContent = "Copy";
+  copy.addEventListener("click", async () => {
+    await navigator.clipboard.writeText(text);
+    toast(title + " copied");
+  });
+  bar.append(h, copy);
+  const pre = document.createElement("pre");
+  pre.textContent = text;
+  section.append(bar, pre);
+  return section;
+}
+
+async function select(id) {
+  state.current = id;
+  renderList();
+  const { report } = await api("/api/reports/" + id);
+  const detail = $("detail");
+  detail.textContent = "";
+
+  const head = document.createElement("div");
+  head.className = "head";
+  const title = document.createElement("h2");
+  title.textContent = "#" + report.id;
+  const badge = document.createElement("span");
+  badge.className = "badge";
+  badge.style.color = colour(report.status);
+  badge.style.borderColor = colour(report.status);
+  badge.textContent = report.status;
+  head.append(title, badge);
+  detail.append(head);
+
+  const when = document.createElement("div");
+  when.className = "meta sub";
+  when.textContent = new Date(report.created_at).toLocaleString() + " · " + (report.stage || "release");
+  detail.append(when);
+
+  const quote = document.createElement("div");
+  quote.className = "quote";
+  quote.textContent = report.description;
+  detail.append(quote);
+
+  const grid = document.createElement("div");
+  grid.className = "grid";
+  grid.append(
+    field("version", report.version),
+    field("platform", report.platform),
+    field("gpu", report.gpu),
+    field("stage", report.stage),
+  );
+
+  // Only when it is there: most reports are anonymous, and an empty row would read
+  // as a field somebody forgot to fill in.
+  if (report.contact) grid.append(field("contact", report.contact));
+  detail.append(grid);
+
+  if (report.shot_key) {
+    const section = document.createElement("section");
+    const bar = document.createElement("div");
+    bar.className = "bar";
+    const h = document.createElement("h3");
+    h.textContent = "Screenshot";
+    bar.append(h);
+    const img = document.createElement("img");
+    img.className = "shot";
+    img.loading = "lazy";
+    img.src = "/api/reports/" + report.id + "/screenshot";
+    img.addEventListener("click", () => window.open(img.src, "_blank"));
+    section.append(bar, img);
+    detail.append(section);
+  }
+
+  if (report.settings) detail.append(pane("Settings", report.settings));
+  if (report.log) detail.append(pane("Log", report.log));
+  if (report.diagnostics) detail.append(pane("Diagnostics", report.diagnostics));
+
+  const noteSection = document.createElement("section");
+  const bar = document.createElement("div");
+  bar.className = "bar";
+  const h = document.createElement("h3");
+  h.textContent = "Your note";
+  bar.append(h);
+  const note = document.createElement("textarea");
+  note.rows = 3;
+  note.placeholder = "What you found, what you changed, what to ask the reporter.";
+  note.value = report.note || "";
+  noteSection.append(bar, note);
+  detail.append(noteSection);
+
+  const actions = document.createElement("div");
+  actions.className = "actions";
+  const make = (label, status, cls) => {
+    const button = document.createElement("button");
+    button.className = "btn " + cls;
+    button.textContent = label;
+    button.addEventListener("click", () => mark(status, note.value));
+    return button;
+  };
+  actions.append(
+    make("Triaged", "triaged", "primary"),
+    make("Fixed", "fixed", "good"),
+    make("Won't fix", "wontfix", ""),
+    make("Duplicate", "duplicate", ""),
+    make("Back to new", "new", ""),
+  );
+  const save = document.createElement("button");
+  save.className = "btn";
+  save.textContent = "Save note";
+  save.addEventListener("click", () => mark(report.status, note.value, true));
+  actions.append(save);
+
+  // One press turns a private report into a public issue: the description and
+  // the machine go in the body, the log and diagnostics go to the clipboard to
+  // be pasted under the fold, and the reporter stays anonymous throughout.
+  if (REPORT_REPO.trim()) {
+    const publish = document.createElement("button");
+    publish.className = "btn primary";
+    publish.textContent = "Publish an issue";
+    publish.title = "Opens a prefilled new issue; the log and diagnostics go to the clipboard";
+    publish.addEventListener("click", () => {
+      navigator.clipboard.writeText(publishDetails(report)).catch(() => {});
+      window.open(issueUrl(report, note.value), "_blank", "noopener");
+      toast("Issue prefilled · log and diagnostics copied");
+    });
+    actions.append(publish);
+  }
+
+  detail.append(actions);
+}
+
+async function mark(status, note, stay = false) {
+  if (!state.current) return;
+  await api("/api/reports/" + state.current, { method: "PATCH", body: JSON.stringify({ status, note }) });
+  toast("Marked " + status);
+  const finished = state.current;
+  await load(true);
+  if (stay) return select(finished);
+  const next = state.rows.find((id) => id !== finished && (state.reports.find((r) => r.id === id)?.status === "new"));
+  if (next) return select(next);
+  await select(finished);
+}
+
+function openNextNew() {
+  const next = state.reports.find((r) => r.status === "new" && r.id !== state.current);
+  if (next) select(next.id);
+  else toast("No new reports");
+}
+
+document.addEventListener("keydown", (event) => {
+  if (["INPUT", "TEXTAREA"].includes(document.activeElement.tagName)) return;
+  const index = state.rows.indexOf(state.current);
+  if (event.key === "j" && index < state.rows.length - 1) select(state.rows[index + 1]);
+  if (event.key === "k" && index > 0) select(state.rows[index - 1]);
+  if (event.key === "t") mark("triaged", "");
+  if (event.key === "f") mark("fixed", "");
+});
+
+boot();
+</script>
+</body>
+</html>

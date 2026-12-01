@@ -1,0 +1,38 @@
+# The reports inbox is one person's; its admin token is a local file, never a commit.
+reporting/.admin-token.txt
+
+# The bot token and the changelog webhook address are the owner's, not the project's.
+.env
+.discord/
+
+# The site serves the release binaries from hardlinks so the download buttons work locally.
+site/files/
+
+# The #bug-reports webhook address is a secret the Worker holds, not a commit.
+reporting/.report-webhook.txt
+
+# Build output. A beta is shipped as a zip and a setup, never committed.
+bin/
+obj/
+SavitarPlayer/dist/
+SavitarPlayer/dev/
+SavitarPlayer/packages/
+
+# Third-party redistributables the build needs, and the release binaries themselves.
+# They ship inside the release zip; the release assets carry them for download.
+SavitarPlayer/vendor/
+SavitarPlayer/vapoursynth/
+SavitarPlayer-*.exe
+SavitarPlayer-*.zip
+SavitarPlayer_Assets_Current.zip
+FlaUI-MCP-win-x64-0.2.1/
+diag1.log
+
+# Scratch harnesses and the media a benchmark builds or reads.
+.tmp/
+bench/out/
+bench/_build/
+bench/release/
+bench/surround/
+bench/glassprobe/
+bench/tour-audio/

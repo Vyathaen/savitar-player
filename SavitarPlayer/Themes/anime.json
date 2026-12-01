@@ -1,0 +1,32 @@
+{
+  "id": "anime",
+  "name": "Anime",
+  "look": {
+    "material": "anime",
+    "icons": "draw"
+  },
+  "colors": {
+    "background": "#0E0A18",
+    "titleBar": "#120D1E",
+    "videoBackground": "#09060F",
+    "surface": "#171029",
+    "surfaceAlt": "#1E1533",
+    "surfaceRaised": "#281B42",
+    "surfaceSunken": "#130D22",
+    "control": "#211639",
+    "hover": "#2E1F4C",
+    "pressed": "#3A275C",
+    "border": "#362858",
+    "borderSoft": "#221940",
+    "text": "#FFF3FB",
+    "textMuted": "#C2A6D8",
+    "textDim": "#9377AE",
+    "accent": "#FF5FA2",
+    "gold": "#59E3FF",
+    "success": "#5CFFB1",
+    "warning": "#FFD166",
+    "danger": "#FF5470",
+    "liveSurface": "#3A1230",
+    "watchSurface": "#281C40"
+  }
+}

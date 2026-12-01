@@ -1,0 +1,28 @@
+{
+  "id": "tide",
+  "name": "Tide",
+  "colors": {
+    "background": "#0A0D0F",
+    "titleBar": "#0E1214",
+    "videoBackground": "#080B0D",
+    "surface": "#12171A",
+    "surfaceAlt": "#182024",
+    "surfaceRaised": "#20292E",
+    "surfaceSunken": "#141A1D",
+    "control": "#1B2327",
+    "hover": "#263137",
+    "pressed": "#2E3A41",
+    "border": "#2A3439",
+    "borderSoft": "#1D2529",
+    "text": "#F2F7F9",
+    "textMuted": "#8FA0A7",
+    "textDim": "#5F6E74",
+    "accent": "#1F6F8B",
+    "gold": "#7FD4E8",
+    "success": "#48D6A0",
+    "warning": "#FFC062",
+    "danger": "#FF6577",
+    "liveSurface": "#3A1D23",
+    "watchSurface": "#263034"
+  }
+}

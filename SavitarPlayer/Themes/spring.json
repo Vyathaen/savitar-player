@@ -1,0 +1,32 @@
+{
+  "id": "spring",
+  "name": "Spring",
+  "look": {
+    "material": "spring",
+    "icons": "draw"
+  },
+  "colors": {
+    "background": "#08110B",
+    "titleBar": "#0B160F",
+    "videoBackground": "#060D08",
+    "surface": "#0F1B12",
+    "surfaceAlt": "#142318",
+    "surfaceRaised": "#1B2E20",
+    "surfaceSunken": "#0C1710",
+    "control": "#16261A",
+    "hover": "#1F3424",
+    "pressed": "#27402C",
+    "border": "#26382B",
+    "borderSoft": "#19281D",
+    "text": "#F1FAF2",
+    "textMuted": "#9BB8A2",
+    "textDim": "#6D8975",
+    "accent": "#4FA869",
+    "gold": "#E2D06A",
+    "success": "#56D08A",
+    "warning": "#F2C05A",
+    "danger": "#F0705F",
+    "liveSurface": "#2A2E1E",
+    "watchSurface": "#1E2E22"
+  }
+}

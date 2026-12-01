@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Savitar Player 0.60.84 — All speakers means all speakers</title>
+<meta name="description" content="Release notes for Savitar Player 0.60.84, 1 December 2026.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#08070b">
+<link rel="icon" href="/assets/favicon.ico" sizes="any">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">
+      <img src="/assets/savitar.png" alt="" width="34" height="34" class="mark">
+      <span class="word"><b>SAVITAR</b><span>PLAYER</span></span>
+    </a>
+    <nav class="site-nav">
+      <a class="hide-sm" href="/picture/">The picture</a>
+      <a href="/download/">Download</a>
+      <a class="here" href="/changelog/">Changelog</a>
+      <a class="hide-sm" href="https://discord.gg/g5HzuXYPAs">Community</a>
+      <a class="hide-sm" href="https://github.com/Vyathaen/savitar-player-reports/issues">Report a bug</a>
+      <a class="support" href="https://ko-fi.com/savitarmedia" data-goatcounter-click="support/ko-fi">Support</a>
+      <a class="cta" href="/download/">Get latest version</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="page-head post-head">
+    <div class="wrap">
+      <span class="eyebrow">BETA · 1 December 2026</span>
+      <h1>0.60.84</h1>
+      <p class="post-title">All speakers means all speakers</p>
+      <p class="post-meta">
+        <span>3 public releases</span>
+        <span>Current build <a href="/download/">0.60.85</a></span>
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <article class="prose post">
+<p><strong>The equalizer's "All speakers" now replaces the per-speaker curves instead of adding to them.</strong> It used to apply both, so a curve set on All and another set on Right acted together: +6 dB on the card could be +12 dB in the sound. While All has bands set, the speaker curves stay saved but out of the chain, and the card says so under the selector. Clear All and they come back exactly as they were.</p>
+<p><strong>The HDR card stopped blaming your screen.</strong> Its "highlights will be compressed" line used to appear whenever the peak sat close to the reference white, which on a modest TV or a 360-nit desktop is simply what the screen does. It now speaks only when the peak is <em>below</em> what the panel reports and under the headroom a grade needs - that is, when the number was pulled down by hand and can be put back.</p>
+<p><strong>The player now reads a desktop's HDR mode correctly.</strong> On this PC Windows had the SDR desktop and the player disagreed, which put the nominal contrast floor in front of a panel's real one. It is read from the display's active colour mode now.</p>
+<p><strong>The calibration card fits every language.</strong> Its ramps give way to the sentences above them, and in twelve languages the card no longer scrolls: the fit runs after the text is translated rather than before.</p>
+<p><strong>Three playback preferences, on their own tab.</strong> Preferences has a new PLAYBACK tab: open multiple instances (every launch a copy of its own, instead of handing the file to the one already open), pause when the player is not in focus and resume when it is, and two buttons that make the player the default for video and for photo files. Windows does not let a program take a file type quietly - it asks the person once, in its own list - so the buttons open that list and the card shows how many types actually open here.</p>
+<p><strong>An audio file is no longer reported as a stalled picture.</strong> Opening a music or test file could put a red "Playback is stalled" over a file that was playing fine.</p>
+<h2>What changed</h2>
+<ul><li>"All speakers" in the equalizer overrides the per-speaker curves while it has bands set, and the card says which curves are out of the chain.</li><li>The HDR headroom line speaks about a peak you lowered, never about a panel's own peak.</li><li>HDR is detected from the display's active colour mode, so an SDR desktop is no longer treated as HDR.</li><li>The calibration card fits twelve languages with no scrolling, and shows the floor beside the panel's own numbers, plus a <code>Compressed 100</code> chip and the headroom sentence.</li><li>Preferences gained a PLAYBACK tab: multiple instances, pause when not in focus, and default video/photo file types with a live count of how many types open in the player.</li><li>An audio-only file no longer reads as stalled during playback.</li></ul>
+<h2>Download</h2>
+<p>The setup, <code>SavitarPlayer-0.60.84-setup.exe</code> (213,887,709 B), and the zip, <code>SavitarPlayer-0.60.84-win-x64.zip</code> (295,323,851 B), are on the download page, each with its SHA-256. Both are unsigned: Windows will warn the first time you run one, and the download page says how to check the hash before you do.</p>
+      </article>
+
+      <section class="release-files">
+        <h2>Files</h2>
+        <div class="table-wrap">
+          <table class="hashes">
+            <thead><tr><th>Build</th><th>File</th><th>Size</th><th>SHA-256</th></tr></thead>
+            <tbody><tr><th scope="row">Installer</th><td><span class="name">SavitarPlayer-0.60.84-setup.exe</span></td><td class="num">204 MB</td><td><span class="none">sha256 not archived</span></td></tr><tr><th scope="row">Zip</th><td><span class="name">SavitarPlayer-0.60.84-win-x64.zip</span></td><td class="num">282 MB</td><td><span class="none">sha256 not archived</span></td></tr></tbody>
+          </table>
+        </div>
+        <p class="note">This build has been replaced, and only the current build's checksums are kept. The download page has the ones that count.</p>
+      </section>
+      <nav class="pager"><a href="/changelog/0.60.85/">&larr; 0.60.85</a><a href="/changelog/0.60.83/">0.60.83 &rarr;</a></nav>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div class="grow">
+    <a class="brand" href="/">
+      <img src="/assets/savitar.png" alt="" width="28" height="28" class="mark">
+      <span class="word"><b>SAVITAR</b><span>PLAYER</span></span>
+    </a>
+        <p>Beta 0.60.84 · licence version 5 · Windows 10 &amp; 11, x64 only.</p>
+      </div>
+      <div class="links">
+        <a class="hide-sm" href="/picture/">The picture</a>
+        <a href="/download/">Download</a>
+        <a href="/changelog/">Changelog</a>
+        <a href="https://discord.gg/g5HzuXYPAs">Community</a>
+        <a href="https://github.com/Vyathaen/savitar-player-reports/issues">Report a bug</a>
+        <a href="https://ko-fi.com/savitarmedia" data-goatcounter-click="support/ko-fi">Tip</a>
+      </div>
+    </div>
+  </div>
+  <script data-goatcounter="https://savitarmedia.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</footer>
+
+</body>
+</html>

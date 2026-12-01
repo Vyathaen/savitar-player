@@ -1,0 +1,3 @@
+# Alpha unversioned — 2026-11-15
+
+2026-11-15 (user test feedback): three fixes. (1) Advanced FPS list now floors presentation at 35 fps (`MinPresentationFps` in `FrameGenerationPlanner`), so 30.8 and 25.67 are no longer offered — the user measured both as stuttery on film and 38.5 as the lowest smooth rate. (2) Off-mode GPU cost: `MpvClient` was always passing `--video-sync=display-resample` plus `--d3d11-sync-interval`, so mpv re-presented every frame at the 154 Hz panel rate even with everything disabled (~25% GPU vs <5% for a plain mpv). Off now uses `--video-sync=audio` and skips the sync interval; the generated modes keep display-resample. (3) Rebuilt `dist` and the zip. Not yet measured — the user needs to confirm the Off-mode GPU drop.

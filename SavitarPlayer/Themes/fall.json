@@ -1,0 +1,32 @@
+{
+  "id": "fall",
+  "name": "Fall",
+  "look": {
+    "material": "leaves",
+    "icons": "burn"
+  },
+  "colors": {
+    "background": "#120D09",
+    "titleBar": "#16110C",
+    "videoBackground": "#0D0906",
+    "surface": "#191310",
+    "surfaceAlt": "#201814",
+    "surfaceRaised": "#29201A",
+    "surfaceSunken": "#150F0B",
+    "control": "#221A15",
+    "hover": "#2E241C",
+    "pressed": "#372B21",
+    "border": "#332821",
+    "borderSoft": "#241C16",
+    "text": "#F3EBE0",
+    "textMuted": "#A39282",
+    "textDim": "#77685B",
+    "accent": "#BF6B33",
+    "gold": "#D9A24C",
+    "success": "#7FA85B",
+    "warning": "#E0A54A",
+    "danger": "#D65745",
+    "liveSurface": "#38201C",
+    "watchSurface": "#2A221B"
+  }
+}

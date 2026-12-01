@@ -1,0 +1,31 @@
+{
+  "id": "frost-glass",
+  "name": "Frost Glass",
+  "look": {
+    "buttons": "frost"
+  },
+  "colors": {
+    "background": "#73101418",
+    "titleBar": "#4D111A20",
+    "videoBackground": "#5913181D",
+    "surface": "#7A1A2329",
+    "surfaceAlt": "#851F2B32",
+    "surfaceRaised": "#8F2A3740",
+    "surfaceSunken": "#66121A1F",
+    "control": "#7A242F36",
+    "hover": "#8F2F3C45",
+    "pressed": "#96384750",
+    "border": "#C87E93A3",
+    "borderSoft": "#8A5C7180",
+    "text": "#F2F8FC",
+    "textMuted": "#B6C8D2",
+    "textDim": "#8DA2AE",
+    "accent": "#7FD1E8",
+    "gold": "#CDEAF4",
+    "success": "#58D6B0",
+    "warning": "#FFC97A",
+    "danger": "#FF7185",
+    "liveSurface": "#3A2430",
+    "watchSurface": "#232E36"
+  }
+}

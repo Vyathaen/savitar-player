@@ -1,0 +1,3 @@
+# Alpha unversioned — 2026-11-15
+
+2026-11-15 (A/V desync): generated modes (Algorithmic, Advanced) moved from `--video-sync=display-resample` to `--video-sync=audio`, and `--display-fps-override` plus `--d3d11-sync-interval` were removed. mpv's manual documents that display-sync modes drop the video that was due while the renderer was interrupted — resize, fullscreen toggle, the exact seek after a mode switch — and keep the resulting A/V offset; a RIFE warm-up stall at each restart made that audible. Standard keeps display-resample (`--interpolation` needs it) but no longer receives a made-up display rate, so it interpolates at the measured refresh.

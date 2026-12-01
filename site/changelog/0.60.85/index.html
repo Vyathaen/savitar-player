@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Savitar Player 0.60.85 — Automatic subtitles in sync</title>
+<meta name="description" content="Release notes for Savitar Player 0.60.85, 1 December 2026.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#08070b">
+<link rel="icon" href="/assets/favicon.ico" sizes="any">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">
+      <img src="/assets/savitar.png" alt="" width="34" height="34" class="mark">
+      <span class="word"><b>SAVITAR</b><span>PLAYER</span></span>
+    </a>
+    <nav class="site-nav">
+      <a class="hide-sm" href="/picture/">The picture</a>
+      <a href="/download/">Download</a>
+      <a class="here" href="/changelog/">Changelog</a>
+      <a class="hide-sm" href="https://discord.gg/g5HzuXYPAs">Community</a>
+      <a class="hide-sm" href="https://github.com/Vyathaen/savitar-player-reports/issues">Report a bug</a>
+      <a class="support" href="https://ko-fi.com/savitarmedia" data-goatcounter-click="support/ko-fi">Support</a>
+      <a class="cta" href="/download/">Get latest version</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="page-head post-head">
+    <div class="wrap">
+      <span class="eyebrow">BETA · 1 December 2026</span>
+      <h1>0.60.85</h1>
+      <p class="post-title">Automatic subtitles in sync</p>
+      <p class="post-meta">
+        <span>3 public releases</span>
+        <span>Current build <a href="/download/">0.60.85</a></span>
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <article class="prose post">
+<p><strong>Automatic subtitles now appear when a line is spoken.</strong> Each line used to take its timing from the whole block of speech it was recognised in, so it could show up seconds before anyone said it, or stay on screen after the words had gone. Every line is now timed from the moment it is actually spoken.</p>
+<p><strong>The track arrives in one piece.</strong> Reading those timings means the transcript is handed over at the end of the pass instead of growing while the film plays: on a three-hour film, automatic subtitles appear about six minutes after you open it, and then the whole track is there. A film with no subtitles of its own still gets one, and a film that has its own keeps both.</p>
+<p><strong>An English film is no longer translated into English.</strong> When Translate to follows your interface language and the film is already in that language, the translation is skipped and you see exactly what was said.</p>
+<p><strong>Translation finishes on long films.</strong> The text used to be sent for translation all at once, with a fixed time to answer, so a long film could outlast it and leave you with untranslated lines. It now goes in small batches and has time to finish.</p>
+<p><strong>The AMD compute pack is no longer offered to cards that cannot run it.</strong> If your Radeon is older than the pack supports - an RX 4xx/5xx, Vega, Radeon VII, R9, Pro WX, an HD 5-8xxx, or integrated graphics - the player no longer offers a download it would fail to use.</p>
+<h2>What changed</h2>
+<ul><li>Automatic subtitle lines are timed from when they are actually spoken, so they no longer appear seconds early or linger after the words.</li><li>The automatic track is written when the pass finishes - about six minutes on a three-hour film - instead of filling in during playback.</li><li>An English film with English subtitles is no longer translated into English.</li><li>Translation runs in small batches, so a long film cannot time out and come back untranslated.</li><li>A film with no subtitles of its own still gets an automatic track, and one with its own keeps both.</li><li>The AMD compute pack is no longer offered for graphics cards it cannot run on.</li></ul>
+      </article>
+
+      <section class="release-files">
+        <h2>Files</h2>
+        <div class="table-wrap">
+          <table class="hashes">
+            <thead><tr><th>Build</th><th>File</th><th>Size</th><th>SHA-256</th></tr></thead>
+            <tbody><tr><th scope="row">Installer</th><td><span class="name">SavitarPlayer-0.60.85-setup.exe</span></td><td class="num"></td><td><code class="hash">a333d6ec94326e3e7a96b71670b5f3b67b1380f715bfbed187d0c95993ca4289</code></td></tr><tr><th scope="row">Zip</th><td><span class="name">SavitarPlayer-0.60.85-win-x64.zip</span></td><td class="num"></td><td><code class="hash">1ad4485d2ccd1cfd22839fbf7948735d8ed568523e546501285b32fdfce3e276</code></td></tr></tbody>
+          </table>
+        </div>
+        
+      </section>
+      <nav class="pager"><a href="/changelog/">&larr; Every release</a><a href="/changelog/0.60.84/">0.60.84 &rarr;</a></nav>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div class="grow">
+    <a class="brand" href="/">
+      <img src="/assets/savitar.png" alt="" width="28" height="28" class="mark">
+      <span class="word"><b>SAVITAR</b><span>PLAYER</span></span>
+    </a>
+        <p>Beta 0.60.84 · licence version 5 · Windows 10 &amp; 11, x64 only.</p>
+      </div>
+      <div class="links">
+        <a class="hide-sm" href="/picture/">The picture</a>
+        <a href="/download/">Download</a>
+        <a href="/changelog/">Changelog</a>
+        <a href="https://discord.gg/g5HzuXYPAs">Community</a>
+        <a href="https://github.com/Vyathaen/savitar-player-reports/issues">Report a bug</a>
+        <a href="https://ko-fi.com/savitarmedia" data-goatcounter-click="support/ko-fi">Tip</a>
+      </div>
+    </div>
+  </div>
+  <script data-goatcounter="https://savitarmedia.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</footer>
+
+</body>
+</html>

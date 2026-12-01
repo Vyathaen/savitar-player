@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Savitar Player 0.60.83 — A report arrives complete, and the two buttons work</title>
+<meta name="description" content="Release notes for Savitar Player 0.60.83, 30 November 2026.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#08070b">
+<link rel="icon" href="/assets/favicon.ico" sizes="any">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">
+      <img src="/assets/savitar.png" alt="" width="34" height="34" class="mark">
+      <span class="word"><b>SAVITAR</b><span>PLAYER</span></span>
+    </a>
+    <nav class="site-nav">
+      <a class="hide-sm" href="/picture/">The picture</a>
+      <a href="/download/">Download</a>
+      <a class="here" href="/changelog/">Changelog</a>
+      <a class="hide-sm" href="https://discord.gg/g5HzuXYPAs">Community</a>
+      <a class="hide-sm" href="https://github.com/Vyathaen/savitar-player-reports/issues">Report a bug</a>
+      <a class="support" href="https://ko-fi.com/savitarmedia" data-goatcounter-click="support/ko-fi">Support</a>
+      <a class="cta" href="/download/">Get latest version</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="page-head post-head">
+    <div class="wrap">
+      <span class="eyebrow">BETA · 30 November 2026</span>
+      <h1>0.60.83</h1>
+      <p class="post-title">A report arrives complete, and the two buttons work</p>
+      <p class="post-meta">
+        <span>3 public releases</span>
+        <span>Current build <a href="/download/">0.60.85</a></span>
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <article class="prose post">
+<p><strong>The first public build is free, with every feature open.</strong> Nothing is locked, nothing asks for a key, and nothing stops working after a date. This build is about the two buttons in the title bar that did nothing in the build before it, and about getting a bug report to arrive with enough in it to be fixed.</p>
+<p><strong>The community button opens the server.</strong> It used to write a line to the log and return. The invite it opens is permanent, so the link on this site will keep working.</p>
+<p><strong>The report button is not a bare link.</strong> One press copies a block to the clipboard and then opens the support channel: the version and whether it is a test build, the Windows build, the core count, where the log and diagnostics are, and the last forty lines of the log. The clipboard write comes first and stays even if no browser will take the address, because the text is the half that gets a bug fixed - nobody should have to hunt for a log file.</p>
+<h2>What changed</h2>
+<ul><li>The title bar's community button opens the Savitar Media invite instead of logging a dead link.</li><li>The report button copies the build, the three paths and the last forty log lines, then opens <code>#support</code>.</li><li>Both buttons hide while their address is empty, the rule the tip button already follows, so a build with them blanked shows no dead control.</li><li>The tooltip that named another app now reads <code>Community</code>.</li><li>Nothing about the picture changed in this build, so no measured number moved.</li></ul>
+<h2>Download</h2>
+<p>The setup and the zip for this build are on the download page, each with its SHA-256. Both are unsigned: Windows will warn the first time you run one, and the download page says how to check the hash before you do.</p>
+      </article>
+
+      <nav class="pager"><a href="/changelog/0.60.84/">&larr; 0.60.84</a><a href="/changelog/">Every release</a></nav>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div class="grow">
+    <a class="brand" href="/">
+      <img src="/assets/savitar.png" alt="" width="28" height="28" class="mark">
+      <span class="word"><b>SAVITAR</b><span>PLAYER</span></span>
+    </a>
+        <p>Beta 0.60.84 · licence version 5 · Windows 10 &amp; 11, x64 only.</p>
+      </div>
+      <div class="links">
+        <a class="hide-sm" href="/picture/">The picture</a>
+        <a href="/download/">Download</a>
+        <a href="/changelog/">Changelog</a>
+        <a href="https://discord.gg/g5HzuXYPAs">Community</a>
+        <a href="https://github.com/Vyathaen/savitar-player-reports/issues">Report a bug</a>
+        <a href="https://ko-fi.com/savitarmedia" data-goatcounter-click="support/ko-fi">Tip</a>
+      </div>
+    </div>
+  </div>
+  <script data-goatcounter="https://savitarmedia.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</footer>
+
+</body>
+</html>

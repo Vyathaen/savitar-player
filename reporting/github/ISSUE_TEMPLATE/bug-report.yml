@@ -1,0 +1,67 @@
+name: Bug report
+description: Something the player did wrong.
+title: "[version] "
+labels: ["needs-info"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **The faster route is inside the player.** The title bar has a *Report a bug* button: it
+        takes the log and diagnostics already cleaned of your file names, user name, computer name
+        and addresses, so the report arrives with something to work from. Use this form only if
+        the player will not start, or if you would rather write it here.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what the player did instead.
+      placeholder: Opened a 4K film, pressed play, the picture stayed black while the sound played.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: The title bar shows it (for example 0.60.83 or DEV 0.60.84).
+      placeholder: 0.60.83
+    validations:
+      required: true
+  - type: textarea
+    id: hardware
+    attributes:
+      label: The PC
+      description: GPU, Windows version, and the display's resolution and refresh rate.
+      placeholder: RX 7900 XTX, Windows 11 26300, 2560x1440 at 144 Hz
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Picture mode
+      description: What the PLAYBACK card was set to when it happened.
+      options:
+        - Performance
+        - Quality (Vulkan engine)
+        - Quality (compute pack engine)
+        - Frame Generation Off
+        - Not playing a film
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: |
+        Optional, and only if you can get it: `%LOCALAPPDATA%\SavitarPlayer\app.log` and
+        `diagnostics.txt` beside it. They never contain your file names or user name, so they are
+        safe to paste - drag the files in rather than retyping them.
+      render: text
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Before posting
+      options:
+        - label: I looked through the open issues for the same problem.
+          required: true
+        - label: There is no personal information in what I pasted.
+          required: true

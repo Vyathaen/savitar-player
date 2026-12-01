@@ -1,0 +1,3 @@
+# Alpha unversioned — 2026-11-16
+
+2026-11-16 (versioning: release named Alpha 0.10): files touched were `SavitarPlayer.csproj`, `SavitarPlayer/README.md`, `SavitarPlayer/SavitarPlayer-0.10.0-win-x64.zip` and `AGENTS.md`. `<Version>` set to `0.10.0` -> release **Alpha 0.10**; each new release bumps the version (Alpha 0.11 is `0.11.0`). Final release zip rebuilt and repackaged: `SavitarPlayer-0.10.0-win-x64.zip`, 282 entries / 135,647,369 bytes, `testzip` OK, `SavitarPlayer.dll` md5 `ac5b1006`, published with `dotnet publish -c Release -o dist --self-contained true`. README and handoff updated to match. Settings restored; no app/mpv processes running; no probe artifacts left behind.

@@ -1,0 +1,32 @@
+{
+  "id": "metal",
+  "name": "Metal",
+  "look": {
+    "material": "metal",
+    "icons": "emboss"
+  },
+  "colors": {
+    "background": "#12151A",
+    "titleBar": "#171B21",
+    "videoBackground": "#0A0C0F",
+    "surface": "#1B2027",
+    "surfaceAlt": "#232931",
+    "surfaceRaised": "#2C333C",
+    "surfaceSunken": "#151A20",
+    "control": "#242A32",
+    "hover": "#303841",
+    "pressed": "#3A434E",
+    "border": "#3B444F",
+    "borderSoft": "#272E36",
+    "text": "#EEF3F8",
+    "textMuted": "#A4B0BC",
+    "textDim": "#77838F",
+    "accent": "#5C87B8",
+    "gold": "#C6D2DE",
+    "success": "#5FC79A",
+    "warning": "#E0B061",
+    "danger": "#E0685F",
+    "liveSurface": "#33222A",
+    "watchSurface": "#242A32"
+  }
+}

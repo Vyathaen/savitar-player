@@ -1,0 +1,3 @@
+# Alpha unversioned — 2026-11-15
+
+2026-11-15 (README parity): brought `SavitarPlayer\README.md` back in line with the code: RIFE 4.26 (was 4.12-lite), Advanced capped at 4× source with a 240 fps ceiling (the documented 60 fps cap no longer exists), quality ladder now includes 0.65, threads 4/8/12, fitted model ≈3.2 ms/MP, the no-sustainable-scale case keeps Advanced with a shortfall note instead of silently using Standard, `MaxSyncInterval` 6 documented, and a new **Algorithmic (MVTools FlowFPS)** section covers the fourth Smooth Motion mode. README-only change; no code, build, or `dist` touched.

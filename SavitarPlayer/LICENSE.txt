@@ -1,0 +1,347 @@
+SAVITAR PLAYER - END USER LICENCE
+=================================
+
+Version 5, 2026-11-29. This file ships next to the player (LICENSE.txt) and
+applies to the player itself. The components the player bundles or downloads
+have their own terms, listed in NOTICE.txt beside this file.
+
+Read this before installing. Installing or using the player means you accept
+it; if you do not, do not install it.
+
+Where this file and the consumer law of the country you live in disagree, that
+law applies and the rest of this file stands. That is true of every section
+below, and it is the reason sections 3, 8 and 9 are written the way they are.
+
+
+1. WHO THIS IS WITH
+-------------------
+The player is written and distributed by an individual developer ("the
+author"), not by a company. The contact address is the one shown in the
+player's About card and on the product page this copy came from.
+
+The player is free, and no part of it is sold: there is no paid add-on, no
+price, no key and no seller of one. Section 3 says what that means, and
+section 8 says what a copy supplied free of charge can expect. The paid product
+is the Savitar Server, described in section 3: it is not built and not on sale,
+and when it ships it ships under its own version of this file, which names its
+seller and carries the terms of that purchase. Nothing in this version is a
+contract of sale with anyone.
+
+
+2. WHAT YOU ARE ALLOWED TO DO
+-----------------------------
+The player is licensed, not sold, and the licence is free of charge:
+
+  a. Install and run it on any number of computers you own or personally use,
+     for as long as you like, with no time limit and no account.
+  b. Use it for anything you are legally allowed to play, including
+     commercially, at no cost. No feature of this version is restricted by
+     your use being commercial.
+  c. Copy the unmodified installer and give it to other people, including on
+     removable media, as long as you charge nothing for it and this file,
+     NOTICE.txt and the licenses\ folder travel with it.
+  d. Keep a copy of any version you have, in case a later one does not suit
+     you.
+  e. Use every feature of the player without paying - all of them, clip export
+     included. That is: playback of anything the video engine can open; frame
+     generation; upscaling, debanding, HDR mapping and display calibration;
+     subtitle recognition and translation; stills, trimming, clip export,
+     playlists, autoplay and the tour; the interface language packs; and sharing
+     the film you are watching with one other person on your local network,
+     whether you host that session or join one. Nothing in section 3 takes any of
+     that away.
+
+
+3. NOTHING IS SOLD - THE PAID PRODUCT IS THE SAVITAR SERVER
+------------------------------------------------------------
+The player is free in full. There is no paid feature, no trial that expires, no
+account to create and no key to enter: clip export, which versions 1 to 3 of
+this file sold as an add-on, is free like everything else (2e). Nothing in this
+version checks a licence, and no card in it offers one for sale.
+
+The paid product is the Savitar Server: the library server that turns one PC
+into a catalogue of the films you already own and streams them to the other
+machines on your own network. It is not built and not on sale - there is no
+price, no order, no key and no Server licence in existence today. When it
+ships, it ships under its own version of this file, which names its seller and
+states the price, the right of withdrawal and the guarantee that purchase
+carries. Until that version exists, nothing here promises a Server to anyone
+and nothing here is a contract for one.
+
+  a. Donations. Donations are gifts. They are not a purchase, not a deposit, and
+     buy nothing beyond the author's thanks. Being gifts, they are not
+     refundable and carry no right of withdrawal. A donation is never required
+     to use the player, and paying one buys no feature - clip export least of
+     all, since it needs no payment.
+  b. What paying nothing means. No price was paid for this copy, so no sale
+     exists and none of the machinery of a sale applies to it: there is no
+     seller to withdraw from, no refund to ask for, and no statutory conformity
+     guarantee attached to a purchase (8a). What your own law gives you for a
+     copy supplied free of charge stands untouched by this file.
+  c. The Server, when it exists. It is the only thing this project intends to
+     sell, and it is a different product with its own terms: the version of
+     this file that ships with it will name its seller (a store, a payment
+     provider acting as merchant of record, or the author) and state the price,
+     the right of withdrawal and the guarantee that purchase carries. That
+     version, not this one, is the text that applies to a Server purchase.
+     Nothing in this version sells anything, and nothing in it limits what that
+     version will say. A copy of the player you already have keeps working
+     under this file (10a) whether or not the Server ever appears.
+
+
+4. WHAT YOU MAY NOT DO
+----------------------
+  a. Sell the player, or bundle it into anything you sell, without written
+     permission.
+  b. Distribute a modified build, or a build with the notices removed, under
+     the player's name. If you change it, it is no longer Savitar Player.
+  c. Remove, hide or alter LICENSE.txt, NOTICE.txt, the licenses\ folder, or
+     the author and version shown in the player.
+  d. Present the player as your own work, or use its name or icon for
+     something you distribute.
+  e. Use the player to break the law, including playing or redistributing
+     material you have no right to.
+
+
+5. THIRD-PARTY COMPONENTS
+-------------------------
+The player drives other programs and includes other libraries, models and
+shaders. Each is covered by its own licence, listed with its copyright line
+and source in NOTICE.txt, with the full texts in licenses\:
+
+  a. The video engine (GPL-2.0-or-later) is bundled unmodified and launched as
+     a separate program. The player talks to it over its own IPC interface and
+     does not link against it. Its source is available at the URL in
+     NOTICE.txt.
+  b. The encoder (GPL-3.0-or-later) is likewise a separate program, launched
+     only for clip export and the audio waveform pass.
+  c. The script runtime (LGPL-2.1-or-later) and the frame-generation plugins
+     and model weights are used as shipped, unmodified.
+  d. Nothing in this licence takes away any right those licences give you. If
+     this file and a third-party licence disagree about that component, the
+     third-party licence governs.
+
+
+6. DOWNLOADED PACKS AND MODELS
+------------------------------
+Some features fetch extra data on request rather than shipping it: the
+interface language packs, the two frame-generation compute packs, and the
+speech recogniser and translation models. Each carries its own terms - the
+compute packs ship THIRD-PARTY-NOTICES.txt with their vendor licences, and the
+translation model is licensed for non-commercial use only, which is why it is
+never sold. Review those terms before downloading a pack.
+
+
+7. WHAT THE PLAYER DOES WITH YOUR DATA
+--------------------------------------
+  a. Nothing is collected. There is no account, no telemetry, no analytics,
+     no crash reporting, no usage counter and no advertising identifier. This
+     version also makes no request to find a newer version of itself: the
+     title bar's update button writes a line to the local log and nothing
+     else, and no check runs at startup.
+  b. Nothing happens at launch. Your interface language comes from your Windows
+     display language on the first launch and is remembered after that, and the
+     pack for it is the one compiled into the build you installed. No request
+     goes out for it, on the first launch or any later one, unless you ask for
+     one.
+     The only language-pack request that exists is the one you start yourself:
+     Preferences, then "Download or update this pack", fetches that pack's
+     single JSON file over HTTPS from
+       https://raw.githubusercontent.com/Vyathaen/savitar-language-packs/
+       main/packs/<language>.json
+     with the user agent "SavitarPlayer" and no account, identifier, cookie or
+     query string, and nothing about your library, your files or your machine.
+     What the receiver can see is the usual for any request: your IP address,
+     the time, that user agent, and which language pack was asked for. That
+     request refreshes the wording only; a copy of the pack is always in the
+     player, so an offline machine loses nothing, a failed fetch changes
+     nothing, and nothing is retried on its own.
+  c. Every other download is started by you, by pressing the button on the card
+     that offers it, and nothing is fetched in the background afterwards. What
+     each one sends, exactly as the code spells it:
+       - the language pack, from Preferences: two HTTPS requests on
+         raw.githubusercontent.com - first packs/manifest.json, which lists the
+         published SHA-256 of every pack, then packs/<language>.json - with the
+         user agent "SavitarPlayer", the only one that carries no version
+         number;
+       - the two frame-generation compute packs, 1.6 GB for AMD and 1.9 GB for
+         NVIDIA, and the subtitles pack carrying the speech recogniser and the
+         translation models, 0.74 GB: all three from the release download path
+         of the project's repository on github.com, user agent
+         "SavitarPlayer/1.0".
+     Those three large files are fetched as up to six requests in parallel,
+     each asking for its own byte range of the same file, so one download can
+     appear at the other end as several connections; the language pack is one
+     request for the manifest and one for the pack. No cookie, token, account
+     or credential of any kind is sent with any of them, and the only headers
+     the player sets are the user agent and, for a ranged download, the byte
+     range. A download is checked against a SHA-256 before it is used where a
+     value to check it against exists, and a file that does not match is
+     discarded rather than opened: the three archives always have one, because
+     it is compiled into the build, while the language pack has one only when
+     the repository publishes it. What the value rests on differs, and that
+     difference matters:
+       - the three archives are checked against a SHA-256 compiled into the
+         build you installed, so a file that was tampered with in transit or on
+         a mirror is rejected outright;
+       - the language pack is checked against a SHA-256 published in the same
+         repository as the pack itself. That catches a corrupted or truncated
+         transfer and a stale copy, and it does not catch a repository that has
+         been rewritten, because whoever can rewrite a pack can rewrite its
+         fingerprint. Only a value compiled into the build could catch that,
+         and it would mean no pack could be corrected without a new version,
+         which is why it is not done. Where the repository publishes no
+         fingerprint for a pack, the pack is only checked for being a readable
+         pack of the right language.
+  d. Playing from a network address. If you open a stream address yourself,
+     the video engine fetches it, as any player would. The player adds no
+     cookie, header, token or proxy, and nowhere does it open a web address in
+     your browser.
+  e. What stays on your computer. Settings, logs, crash files, downloaded packs
+     and exported clips stay local: under %LOCALAPPDATA%\SavitarPlayer, in the
+     player's own folder, and wherever you exported to. Logs and diagnostics
+     can contain file names and paths from your machine, so read one before you
+     share it. No feature sends one anywhere, so passing one on is always
+     something you do by hand.
+  f. Sharing a film with another computer on your network is direct and local.
+     The player listens on your own network and announces itself with a UDP
+     broadcast; no server of the author's is involved and no copy is uploaded
+     anywhere.
+  g. If a later version adds a request that contacts a server on its own - an
+     update check, for instance - it says so before it does it, and this file
+     changes in the same release.
+
+
+8. WHAT A FREE COPY CAN EXPECT
+-------------------------------
+  a. No purchase, so no purchase guarantee. This copy was supplied without
+     charge, so the statutory conformity guarantee that attaches to a purchase
+     (Directive (EU) 2019/770) has nothing to attach to here: there is no seller
+     of this copy, no price to reduce, and no contract to end for a refund.
+     Where the law of your country gives a guarantee for a copy supplied free of
+     charge anyway, that guarantee stands and this section does not weaken it.
+  b. What the author does commit to. The player is described by this file and by
+     the product page it came from, and a report that it does not do what those
+     say is taken seriously: the author investigates the defect and, where the
+     software is at fault, fixes it in a later version, which is how a fix
+     normally reaches you. That is a commitment to look and to fix. It is not a
+     promise of a remedy, a refund or a date, and it is not the statutory
+     guarantee in 8a.
+  c. What is not promised. Beyond 8b the player is provided with no warranty,
+     express or implied, and in particular no promise that it will work on
+     hardware that is not listed as supported, play every file, work with every
+     codec, driver or operating-system version, or suit a particular purpose.
+     Frame generation and upscaling are best-effort picture work whose speed
+     depends on your machine: a slower result, a dropped frame or an engine that
+     falls back to a supported one is not a defect, as long as the feature works
+     at all within its stated description. A defect caused by a modified build,
+     by hardware or drivers outside the stated requirements, or by use against
+     section 4 is not the author's to fix. Neither is a feature you simply do
+     not like, or one the product page did not describe.
+  d. Reporting one. A report is most useful with what is reasonably available -
+     a log, the diagnostics file, what the machine and the driver are. Nothing
+     sends one anywhere by itself (7a), and passing one on is something you do
+     by hand: a log can contain file names and paths from your machine, so read
+     it before you share it.
+
+
+9. LIMITS ON LIABILITY
+----------------------
+  a. Nothing in this file excludes or limits liability for death or personal
+     injury caused by negligence, for fraud or fraudulent misrepresentation, for
+     intent or gross negligence, or for anything else the law does not allow to
+     be excluded or limited. A term that tried to would be void.
+  b. Nothing in this file removes or shortens a right the law gives you. It
+     contains no term of a sale, because no sale of this copy took place. Where
+     this file and the law disagree, the law applies and the rest of this file
+     stands.
+  c. Subject to 9a and 9b, and only to the extent the law allows, the author is
+     not liable for indirect or consequential loss, loss of profit or revenue,
+     loss of data, footage or files, loss of time, or damage to hardware or
+     storage, however caused. No sum was paid for this copy, so no cap expressed
+     as an amount paid applies to it; 9d is the limit that does.
+  d. For a copy supplied without charge, and subject to 9a and 9b, the author
+     accepts no liability for loss arising from its use.
+  e. Export writes files and frame generation changes what is drawn, so back up
+     anything you export, and anything an export overwrites, before you rely on
+     it. A lost or damaged file is a real loss; 9a means intent and gross
+     negligence are never covered by any limit in this file.
+  f. A claim about the software is not a claim about the films you play. The
+     author is not responsible for the content you open with the player, for
+     your right to open it, or for anything the player is asked to do with it.
+
+
+10. CHANGES AND ENDING
+----------------------
+  a. A later version may ship different terms. The copy that came with your
+     version is the one that applies to it, and a version you already have
+     keeps working under its own terms.
+  b. This licence ends if you break section 4. On ending, uninstall the player
+     and delete your copies. Sections 5, 8, 9 and 11 survive.
+  c. The author may stop distributing the player or any part of it at any
+     time. Copies already given out keep working.
+
+
+11. WHICH LAW APPLIES
+---------------------
+This licence - the free grant of use, and the author's obligations under it -
+is governed by the law of the Republic of Bulgaria, and a claim against the
+author under it may be brought in the courts of Bulgaria, without affecting any
+right you have to bring that claim where you live as a consumer.
+
+No purchase is made under this version, so there is no second contract here for
+it to choose the law of. If a later version sells a product, that sale is a
+separate contract with the seller that version names, governed by that seller's
+own terms and by the law that applies to it, and nothing in this version
+chooses the law or the forum for it.
+
+If any part of this file is found unenforceable, the rest stays in force.
+
+
+12. VERSION HISTORY
+-------------------
+  a. Version 5, 2026-11-29. Names the paid product: the Savitar Server, the
+     library server that catalogues the films you already own and streams them
+     on your own network, which the project intends to sell and which is not
+     built, not priced and not on sale. The heading of section 3 and its two
+     opening paragraphs say so, section 1 and 3c name the Server instead of
+     describing "a library server, for instance", and everything else about a
+     Server purchase stays where it was: it is governed by the version of this
+     file that ships with the Server, not by this one. Nothing granted by
+     version 4 is withdrawn - 2a-2e, sections 5 to 9 and 11 read the same, and a
+     copy supplied with version 4 keeps version 4's terms under 10a.
+  b. Version 4, 2026-11-29. The player is free in full, and this file says so:
+     section 3 no longer sells clip export and now states plainly that nothing
+     is sold, that a donation buys nothing, and that a paid product - a library
+     server - would ship under its own version naming its seller. 2e now grants
+     clip export instead of excepting it. Section 8 is rewritten as what a free
+     copy can expect, because the statutory guarantee it described attaches to a
+     purchase and there is none: 8a-8d replace the remedy ladder with a
+     commitment to investigate and fix, the limits of that promise, and how to
+     report a defect. Section 9 drops the cap expressed as an amount paid, which
+     a free copy cannot have, and section 11 no longer splits a licence from a
+     purchase. Nothing granted by version 3 is withdrawn: 2a-2d read the same,
+     and 2e grants more than it did. A copy supplied with version 3 keeps
+     version 3's terms under 10a - including a key it was given then, which this
+     version would never have asked for and does not stop working.
+  c. Version 3, 2026-11-29. Names the paid add-on - clip export - instead of
+     describing it as something a future version might offer; says in 2e which
+     features stay free, including sharing a film with one other person on your
+     local network, hosted or joined; and adds 3g, the key the seller sends and
+     the player checks inside itself with no network call. Nothing granted by
+     version 2 is withdrawn: 2a-2d, the withdrawal right in 3c and the
+     guarantee in section 8 read the same, and a copy already supplied with
+     version 2 keeps version 2's terms under 10a.
+  d. Version 2, 2026-11-29. The seller of a paid add-on is the party the
+     checkout names, and a payment provider acting as merchant of record is
+     that seller rather than the author: sections 1, 3b, 3c, 8a, 8c, 9c and 11
+     were rewritten around that, and section 11 now treats the licence and the
+     purchase as two contracts instead of one. Nothing granted by version 1 is
+     withdrawn - the free-use grant in section 2, the withdrawal right in 3c
+     and the guarantee in section 8 read the same or wider - and a copy already
+     supplied with version 1 keeps version 1's terms under 10a.
+  e. Version 1, 2026-11-29. The first published text. It carried the same day
+     and named the author as the seller of a paid add-on, so the version number
+     is the only way to tell which of the two documents you are holding: if
+     yours says Version 1 and section 3b ends with the author as the seller, it
+     is the earlier one.

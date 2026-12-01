@@ -1,0 +1,126 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <Platforms>x64</Platforms>
+    <PlatformTarget>x64</PlatformTarget>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <AssemblyName>SavitarPlayer</AssemblyName>
+    <RootNamespace>SavitarPlayer</RootNamespace>
+    <Version>0.60.85</Version>
+    <AssemblyTitle>Savitar Player</AssemblyTitle>
+    <Product>Savitar Player</Product>
+    <Company>Savitar Player</Company>
+    <Authors>Savitar Player</Authors>
+    <Description>Savitar Player - a native Windows video player with ArtCNN super-resolution upscaling and GPU-agnostic frame generation.</Description>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\SavitarPlayer.ico</ApplicationIcon>
+    <PublishSingleFile>false</PublishSingleFile>
+    <PublishTrimmed>false</PublishTrimmed>
+    <!-- Precompile IL to native code so launch does not pay JIT for the player's
+         own methods before the window can appear. -->
+    <PublishReadyToRun>true</PublishReadyToRun>
+    <PublishReadyToRunComposite>false</PublishReadyToRunComposite>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Assets\AdaptiveSharpen.glsl" LogicalName="SavitarPlayer.Assets.AdaptiveSharpen.glsl" />
+    <EmbeddedResource Include="Assets\ArtCNN_C4F16.glsl" LogicalName="SavitarPlayer.Assets.ArtCNN_C4F16.glsl" />
+    <Resource Include="Assets\SavitarPlayer.ico" />
+    <Resource Include="Assets\SavitarPlayer.png" />
+    <!-- Themes are embedded, not copied: the player always has its own themes
+         even if the folder beside it was emptied, and ThemeService writes these
+         files into %LOCALAPPDATA%\SavitarPlayer\themes as editable templates. -->
+    <EmbeddedResource Include="Themes\*.json" LogicalName="SavitarPlayer.Themes.%(Filename).json" />
+    <!-- The interface languages. Embedded for the same reason the themes are:
+         the player can always speak, even with no network and an empty folder;
+         LocalizationService writes and refreshes copies under %LOCALAPPDATA%. -->
+    <EmbeddedResource Include="Languages\*.json" LogicalName="SavitarPlayer.Languages.%(Filename).json" />
+    <!-- A look's own artwork (0.60.78): a theme names a bare file name and the
+         player carries a copy, which the themes folder then overrides. -->
+    <EmbeddedResource Include="Themes\Assets\*" LogicalName="SavitarPlayer.Themes.Assets.%(Filename)%(Extension)" />
+    <Content Include="Assets\HRTF\**\*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+    <!-- The tour's recorded narration, one wav per stop, played from
+         Assets\Tour beside the app. Recorded offline with Kokoro-82M; see
+         NOTICE.txt. -->
+    <Content Include="Assets\Tour\**\*.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="vendor\mpv\**\*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <TargetPath>mpv\%(RecursiveDir)%(Filename)%(Extension)</TargetPath>
+    </Content>
+  </ItemGroup>
+
+  <!-- ffmpeg (BtbN shared GPL build) for the Trim / clip export and the
+       audio-waveform pass. Shown as ffmpeg\ next to the app; FindFfmpeg
+       checks that location among the usual places. -->
+  <ItemGroup>
+    <Content Include="vendor\ffmpeg\**\*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <TargetPath>ffmpeg\%(RecursiveDir)%(Filename)%(Extension)</TargetPath>
+    </Content>
+  </ItemGroup>
+
+  <!-- The speech engine for automatic subtitles: whisper.cpp with its Vulkan
+       and CPU backends, shown as asr\ next to the app. The weights are not
+       bundled; they are downloaded into packages\asr on request. -->
+  <ItemGroup>
+    <Content Include="vendor\asr\**\*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+      <TargetPath>asr\%(RecursiveDir)%(Filename)%(Extension)</TargetPath>
+    </Content>
+  </ItemGroup>
+
+  <!-- The offline translator's runtime: CTranslate2 and SentencePiece for the
+       Python the VapourSynth runtime already ships, plus the worker script.
+       The model itself is downloaded into packages\translate on request. -->
+  <ItemGroup>
+    <Content Include="vendor\translate\**\*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+      <TargetPath>translate\%(RecursiveDir)%(Filename)%(Extension)</TargetPath>
+    </Content>
+  </ItemGroup>
+
+  <!-- Legal files ship next to the player: NOTICE.txt lists every bundled
+       component, LICENSE.txt is the player's own terms, licenses\ holds the
+       full GPL/LGPL/Apache texts. -->
+  <ItemGroup>
+    <Content Include="NOTICE.txt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+    <Content Include="LICENSE.txt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+    <Content Include="licenses\**\*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+      <TargetPath>licenses\%(RecursiveDir)%(Filename)%(Extension)</TargetPath>
+    </Content>
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Remove="vapoursynth\**\*" />
+    <Content Include="vapoursynth\**\*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+  </ItemGroup>
+
+</Project>

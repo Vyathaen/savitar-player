@@ -1,0 +1,28 @@
+{
+  "id": "savitar",
+  "name": "Basic",
+  "colors": {
+    "background": "#0C0C0C",
+    "titleBar": "#101010",
+    "videoBackground": "#0F0F0F",
+    "surface": "#151515",
+    "surfaceAlt": "#1B1B1B",
+    "surfaceRaised": "#242424",
+    "surfaceSunken": "#181818",
+    "control": "#202020",
+    "hover": "#2C2C2C",
+    "pressed": "#313131",
+    "border": "#2B2B2B",
+    "borderSoft": "#202020",
+    "text": "#F5F5F5",
+    "textMuted": "#939393",
+    "textDim": "#666666",
+    "accent": "#6E3A8C",
+    "gold": "#E8C264",
+    "success": "#47D18C",
+    "warning": "#FFB454",
+    "danger": "#FF5C6C",
+    "liveSurface": "#3A1D23",
+    "watchSurface": "#292929"
+  }
+}

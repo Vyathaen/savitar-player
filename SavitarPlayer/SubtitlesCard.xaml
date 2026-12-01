@@ -1,0 +1,71 @@
+﻿<UserControl x:Class="SavitarPlayer.SubtitlesCard"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             FontFamily="{StaticResource UiFont}"
+             Foreground="{DynamicResource TextBrush}"
+             TextOptions.TextFormattingMode="Display"
+             TextOptions.TextRenderingMode="ClearType">
+    <!-- Automatic subtitles live on the subtitle button, not in the sidebar:
+         this is about the subtitles of the film that is playing, and the
+         button is where a viewer already goes for tracks, delay and size. -->
+                        <!-- Automatic subtitles. Off is the shipped
+                             default: no engine process, no weights
+                             read, nothing in RAM or VRAM until this
+                             card is turned on. -->
+                        <Border Style="{StaticResource CardStyle}">
+                            <StackPanel>
+                                <!-- The panel above already says SUBTITLES, so this card is
+                                     named for what it adds: speech made into text, and
+                                     text translated (0.60.45). -->
+                                <TextBlock Text="Live Speech &amp; Translation" FontSize="14" FontWeight="SemiBold" />
+                                <TextBlock Text="Real-time neural speech transcription &amp; 202-language translation"
+                                           FontSize="11" Foreground="{DynamicResource TextMutedBrush}"
+                                           Margin="0,2,0,0" TextWrapping="Wrap" />
+                                <Grid Margin="0,12,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <Button x:Name="AsrOffButton" Grid.Column="0" Content="Off"
+                                            Style="{StaticResource ModeOptionStyle}" Margin="0,0,2,0"
+                                            CommandParameter="off" Click="Asr_Click"
+                                            ToolTip="Nothing loaded, nothing running" />
+                                    <Button x:Name="AsrOnButton" Grid.Column="1" Content="On"
+                                            Style="{StaticResource ModeOptionStyle}" Margin="2,0,0,0"
+                                            CommandParameter="on" Click="Asr_Click"
+                                            ToolTip="Transcribe this file's speech into subtitles" />
+                                </Grid>
+                                <Grid Margin="0,6,0,0">
+                                    <TextBlock Text="Translate to" FontSize="12"
+                                               Foreground="{DynamicResource TextMutedBrush}"
+                                               VerticalAlignment="Center" />
+                                    <ComboBox x:Name="AsrLanguageCombo"
+                                              Style="{StaticResource ComboBoxStyle}"
+                                              Width="186" HorizontalAlignment="Right"
+                                              Focusable="False"
+                                              SelectionChanged="AsrLanguage_SelectionChanged"
+                                              ToolTip="Translate the subtitles into any of 202 languages, offline" />
+                                </Grid>
+                                <Button x:Name="AsrDownloadButton" Content="Download"
+                                        Style="{StaticResource ModeOptionStyle}"
+                                        Height="28" Margin="0,8,0,0"
+                                        Focusable="False"
+                                        Visibility="Collapsed"
+                                        CommandParameter="download" Click="Asr_Click"
+                                        ToolTip="Fetch the subtitles pack into packages\subtitles beside the player" />
+                                <ProgressBar x:Name="AsrProgress"
+                                             Height="3" Margin="0,6,0,0"
+                                             Minimum="0" Maximum="100" Value="0"
+                                             Visibility="Collapsed"
+                                             Background="{DynamicResource BorderSoftBrush}"
+                                             Foreground="{DynamicResource Accent2Brush}"
+                                             BorderThickness="0" />
+                                <!-- One line, and it says what the card is doing right now:
+                                     nothing loaded when Off, the model, its VRAM and the
+                                     translator when On (0.60.45). -->
+                                <TextBlock x:Name="AsrStatusText" Text=""
+                                           FontSize="11" Foreground="{DynamicResource TextBrush}"
+                                           Margin="0,8,0,0" TextWrapping="Wrap" />
+                            </StackPanel>
+                        </Border>
+</UserControl>

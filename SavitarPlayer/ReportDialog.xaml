@@ -1,0 +1,163 @@
+<Window x:Class="SavitarPlayer.ReportDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
+        Title="Report a bug"
+        Width="560"
+        SizeToContent="Height"
+        WindowStyle="None"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner"
+        ShowInTaskbar="False"
+        FontFamily="{StaticResource UiFont}"
+        TextOptions.TextFormattingMode="Display"
+        TextOptions.TextRenderingMode="ClearType"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True"
+        Background="{DynamicResource VideoBackgroundBrush}"
+        Foreground="{DynamicResource TextBrush}"
+        PreviewKeyDown="Window_PreviewKeyDown">
+
+    <shell:WindowChrome.WindowChrome>
+        <shell:WindowChrome CaptionHeight="0" ResizeBorderThickness="0" GlassFrameThickness="0"
+                            CornerRadius="0" UseAeroCaptionButtons="False" />
+    </shell:WindowChrome.WindowChrome>
+
+    <Window.Resources>
+        <!-- The same typed box the Open URL card uses: the theme's fill, one
+             hairline, the theme's caret. The default WPF field is a white slab
+             in a dark card, which is what this dialog shipped with. -->
+        <Style x:Key="ReportBoxStyle" TargetType="TextBox">
+            <Setter Property="Background" Value="{DynamicResource Surface3Brush}" />
+            <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CaretBrush" Value="{DynamicResource TextBrush}" />
+            <Setter Property="SelectionBrush" Value="{DynamicResource AccentBrush}" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="Padding" Value="8,6" />
+        </Style>
+
+        <!-- A word, not a glyph: WindowButtonStyle is the title bar's icon
+             button and sets the icon font, so a sentence wearing it draws as
+             empty boxes. This is the same button with the theme's text face. -->
+        <Style x:Key="LinkButtonStyle" TargetType="Button">
+            <Setter Property="Focusable" Value="False" />
+            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="FontFamily" Value="{StaticResource UiFont}" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="HorizontalAlignment" Value="Left" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="Transparent" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Border Background="{DynamicResource VideoBackgroundBrush}"
+            BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="36" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <!-- The player's own title row, not Windows' caption: one line at the
+                 size the other cards use, and a close button that is transparent
+                 at rest. -->
+            <Grid MouseLeftButtonDown="Header_MouseLeftButtonDown" Background="Transparent">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="Report a bug" Margin="14,0,0,0" VerticalAlignment="Center"
+                           FontSize="13" />
+                <Button Grid.Column="1" Style="{StaticResource WindowButtonStyle}" Content="&#xE8BB;"
+                        Width="40" Height="30" ToolTip="Close" Click="Close_Click" />
+            </Grid>
+
+            <StackPanel Grid.Row="1" Margin="20,2,20,18">
+                <TextBlock FontSize="13" TextWrapping="Wrap"
+                           Text="What happened? What you expected, and what the player did instead." />
+
+                <TextBox x:Name="DescriptionBox" Style="{StaticResource ReportBoxStyle}"
+                         Height="112" Margin="0,8,0,0"
+                         AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" />
+
+                <TextBlock x:Name="ValidationLine" FontSize="12" Margin="0,6,0,0"
+                           Foreground="{DynamicResource TextMutedBrush}" Text="At least a sentence, please." />
+
+                <!-- The picture is optional and taken when this card opens, so what
+                     is sent is what the user was looking at when they clicked. -->
+                <CheckBox x:Name="ScreenshotBox" Style="{StaticResource CheckBoxStyle}"
+                          Margin="0,10,0,0" FontSize="13" IsChecked="True"
+                          Content="Attach a screenshot of the player"
+                          ToolTip="Ctrl+V attaches a picture from the clipboard" />
+                <Image x:Name="ScreenshotPreview" MaxHeight="120" HorizontalAlignment="Left"
+                       Margin="0,6,0,0" Stretch="Uniform" Visibility="Collapsed" />
+
+                <CheckBox x:Name="LogsBox" Style="{StaticResource CheckBoxStyle}"
+                          Margin="0,10,0,0" FontSize="13" IsChecked="True"
+                          Content="Attach the log and diagnostics" />
+
+                <!-- The one field that can come back to the reporter, and the only
+                     way an answer reaches them: the report is otherwise anonymous.
+                     Optional, so a report without it stays anonymous (2026-11-30). -->
+                <TextBlock FontSize="12" TextWrapping="Wrap" Margin="0,12,0,6"
+                           Foreground="{DynamicResource TextMutedBrush}"
+                           Text="How can I reach you? Optional - a Discord name or an e-mail, if you would like an answer." />
+                <TextBox x:Name="ContactBox" Style="{StaticResource ReportBoxStyle}" MaxLength="120" />
+
+                <TextBlock FontSize="12" TextWrapping="Wrap" Margin="0,10,0,0"
+                           Foreground="{DynamicResource TextMutedBrush}"
+                           Text="The report carries your words, the build, the hardware, the settings and the files above. The log never contains your file names, your user name, your computer name or any address - it is written that way - and nothing else leaves this PC. No account is needed." />
+
+                <!-- A word that opens the summary rather than an Expander: the one
+                     Expander in the app was also the one control still drawn by
+                     Windows' own theme, glyph and all. -->
+                <Button x:Name="PayloadToggle" Margin="0,10,0,0" MinHeight="18" Padding="0,2,0,2"
+                        Style="{StaticResource LinkButtonStyle}"
+                        Click="PayloadToggle_Click">
+                    <TextBlock x:Name="PayloadToggleText" FontFamily="{StaticResource UiFont}"
+                               FontSize="12" Text="&#x25B8; What will be sent" />
+                </Button>
+                <TextBlock x:Name="PayloadSummary" Visibility="Collapsed" FontSize="12"
+                           TextWrapping="Wrap" Margin="2,6,0,0"
+                           Foreground="{DynamicResource TextMutedBrush}" />
+
+                <Grid Margin="0,14,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock x:Name="StatusLine" VerticalAlignment="Center" FontSize="12"
+                               TextWrapping="Wrap" Foreground="{DynamicResource TextMutedBrush}" />
+                    <Button x:Name="CopyButton" Grid.Column="1" Content="Copy details" Margin="0,0,8,0"
+                            Style="{StaticResource DialogButtonStyle}"
+                            Visibility="Collapsed" Click="Copy_Click" />
+                    <Button x:Name="CancelButton" Grid.Column="1" Content="Cancel" Margin="0,0,8,0"
+                            Style="{StaticResource DialogButtonStyle}" Click="Close_Click" />
+                    <Button x:Name="SendButton" Grid.Column="2" Content="Send"
+                            Style="{StaticResource DialogPrimaryButtonStyle}"
+                            IsDefault="True" Click="Send_Click" />
+                </Grid>
+            </StackPanel>
+        </Grid>
+    </Border>
+</Window>

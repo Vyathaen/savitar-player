@@ -1,0 +1,150 @@
+﻿<Window x:Class="SavitarPlayer.UnlockDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
+        Title="Unlock Export"
+        Width="420"
+        SizeToContent="Height"
+        WindowStyle="None"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner"
+        ShowInTaskbar="False"
+        FontFamily="{StaticResource UiFont}"
+        TextOptions.TextFormattingMode="Display"
+        TextOptions.TextRenderingMode="ClearType"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True"
+        Background="{DynamicResource VideoBackgroundBrush}"
+        Foreground="{DynamicResource TextBrush}"
+        PreviewKeyDown="Window_PreviewKeyDown">
+
+    <shell:WindowChrome.WindowChrome>
+        <shell:WindowChrome CaptionHeight="0" ResizeBorderThickness="0" GlassFrameThickness="0"
+                            CornerRadius="0" UseAeroCaptionButtons="False" />
+    </shell:WindowChrome.WindowChrome>
+
+    <Window.Resources>
+        <!-- The same field the Open URL card carries: dark fill, one hairline, the
+             theme's caret, so a pasted key reads like every other field. -->
+        <Style x:Key="KeyBoxStyle" TargetType="TextBox">
+            <Setter Property="Background" Value="{DynamicResource Surface3Brush}" />
+            <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CaretBrush" Value="{DynamicResource TextBrush}" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="Padding" Value="10,7" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+
+        <Style x:Key="BulletDot" TargetType="TextBlock">
+            <Setter Property="Text" Value="&#x2022;" />
+            <Setter Property="Foreground" Value="{DynamicResource Accent2Brush}" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Margin" Value="0,1,8,0" />
+        </Style>
+
+        <Style x:Key="LinkText" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource Accent2Brush}" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="TextDecorations" Value="Underline" />
+        </Style>
+    </Window.Resources>
+
+    <Border Background="{DynamicResource VideoBackgroundBrush}"
+            BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="44" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <!-- The player's own title row, as every other card wears it. -->
+            <Grid MouseLeftButtonDown="Header_MouseLeftButtonDown" Background="Transparent">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="Unlock Export" Margin="16,0,0,0" VerticalAlignment="Center"
+                           FontSize="20" FontWeight="SemiBold" />
+                <Button Grid.Column="1" Style="{StaticResource WindowButtonStyle}" Content="&#xE8BB;"
+                        Width="40" Height="30" ToolTip="Close" Click="Cancel_Click" />
+            </Grid>
+
+            <StackPanel Grid.Row="1" Margin="20,0,20,18">
+                <TextBlock FontSize="13" TextWrapping="Wrap"
+                           Text="One payment, no subscription, no expiry. Everything else stays free." />
+
+                <StackPanel x:Name="BulletsPanel" Margin="0,12,0,0">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Style="{StaticResource BulletDot}" />
+                        <TextBlock Grid.Column="1" FontSize="12.5" TextWrapping="Wrap"
+                                   Text="Export writes H.264, HEVC, AV1 or VP9 at the size you choose." />
+                    </Grid>
+                    <Grid Margin="0,7,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Style="{StaticResource BulletDot}" />
+                        <TextBlock Grid.Column="1" FontSize="12.5" TextWrapping="Wrap"
+                                   Text="Your files stay on your PC. Nothing is uploaded, and no account is needed." />
+                    </Grid>
+                </StackPanel>
+
+                <TextBlock x:Name="HoldText" Margin="0,14,0,0" FontSize="12" TextWrapping="Wrap"
+                           Foreground="{DynamicResource TextMutedBrush}"
+                           Text="Your key arrives by email within 14 days of purchase. That wait is the 14-day withdrawal period, and it applies to every buyer." />
+
+                <StackPanel x:Name="KeyPanel" Margin="0,14,0,0" Visibility="Collapsed">
+                    <TextBox x:Name="KeyBox" Style="{StaticResource KeyBoxStyle}"
+                             KeyDown="KeyBox_KeyDown" TextChanged="KeyBox_TextChanged" />
+                    <TextBlock x:Name="KeyError" FontSize="12" Margin="0,8,0,0" TextWrapping="Wrap"
+                               Foreground="{DynamicResource Accent2Brush}" Visibility="Collapsed"
+                               Text="This key does not match this build." />
+                    <TextBlock x:Name="KeySuccess" FontSize="12" Margin="0,8,0,0" TextWrapping="Wrap"
+                               Foreground="{DynamicResource SuccessBrush}" Visibility="Collapsed"
+                               Text="Key accepted. Export is unlocked on this PC." />
+                </StackPanel>
+
+                <StackPanel x:Name="OfferButtons" Orientation="Horizontal" HorizontalAlignment="Right"
+                            Margin="0,18,0,0">
+                    <Button x:Name="BuyButton" Content="Buy a licence"
+                            Style="{StaticResource DialogPrimaryButtonStyle}" Click="Buy_Click" />
+                    <Button Content="Enter a key" Style="{StaticResource DialogButtonStyle}"
+                            Click="EnterKey_Click" />
+                </StackPanel>
+
+                <StackPanel x:Name="EntryButtons" Orientation="Horizontal" HorizontalAlignment="Right"
+                            Margin="0,18,0,0" Visibility="Collapsed">
+                    <Button Content="Cancel" Style="{StaticResource DialogButtonStyle}"
+                            Click="KeyCancel_Click" />
+                    <Button Content="Unlock" Style="{StaticResource DialogPrimaryButtonStyle}"
+                            Click="Unlock_Click" />
+                </StackPanel>
+
+                <StackPanel x:Name="FinishedButtons" Orientation="Horizontal" HorizontalAlignment="Right"
+                            Margin="0,18,0,0" Visibility="Collapsed">
+                    <Button Content="Done" Style="{StaticResource DialogPrimaryButtonStyle}"
+                            Click="Cancel_Click" />
+                </StackPanel>
+
+                <TextBlock x:Name="RefundLink" Style="{StaticResource LinkText}" Margin="0,16,0,0"
+                           TextWrapping="Wrap" Text="I bought it and no key arrived"
+                           MouseLeftButtonUp="Refund_Click" />
+
+                <TextBlock x:Name="SellerText" Margin="0,12,0,0" FontSize="11" TextWrapping="Wrap"
+                           Foreground="{DynamicResource TextMutedBrush}" />
+
+                <TextBlock x:Name="TermsLink" Style="{StaticResource LinkText}" Margin="0,8,0,0"
+                           Text="Terms and withdrawal" MouseLeftButtonUp="Terms_Click" />
+            </StackPanel>
+        </Grid>
+    </Border>
+</Window>

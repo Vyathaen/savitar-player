@@ -1,0 +1,363 @@
+SAVITAR PLAYER - THIRD-PARTY NOTICES
+====================================
+
+Savitar Player bundles and drives the third-party components listed below.
+This file is shipped next to the player (NOTICE.txt) and is the single place
+that lists them all. Full license texts that must accompany a distribution
+are in the licenses\ folder, or in the component's own folder as noted.
+
+The player itself is free software distributed without charge under its own
+terms in LICENSE.txt beside this file; the notices below are for the
+components it includes or downloads, not for the player's own code.
+
+
+MPV
+---
+mpv\mpv.exe, mpv\mpv.com
+License:   GNU General Public License, version 2 or later (GPL-2.0-or-later)
+Copyright: (c) 2000-2026 the mpv / MPlayer / mplayer2 projects and contributors
+Source:    https://github.com/mpv-player/mpv
+Build:     v0.42.0
+Text:      licenses\LICENSE-GPL-2.0.txt
+
+mpv is a separate program, bundled unmodified and launched as a child process.
+The player drives it through mpv's IPC interface and command-line options and
+does not link against it. The corresponding source of the bundled build is
+available at the URL above.
+
+
+LIBPLACEBO
+----------
+Statically linked inside mpv.exe.
+License:   GNU Lesser General Public License, version 2.1 or later
+Copyright: (c) 2018-2026 Niklas Haas and contributors
+Source:    https://github.com/haasn/libplacebo
+Text:      licenses\LICENSE-LGPL-2.1.txt
+
+
+FFMPEG
+------
+ffmpeg\ffmpeg.exe with avcodec-63, avdevice-63, avfilter-12, avformat-63,
+avutil-61, swresample-7 and swscale-10
+License:   GNU General Public License, version 3 or later
+Build:     BtbN ffmpeg-master-latest-win64-gpl-shared, N-129267-g9ec5cf1aac-20261124
+Source:    https://github.com/BtbN/FFmpeg-Builds and https://ffmpeg.org
+Details:   ffmpeg\NOTICE.txt
+
+The player invokes ffmpeg.exe as a separate process for clip export and the
+audio-waveform pass; it does not link against these libraries.
+
+
+
+VAPOURSYNTH
+-----------
+vapoursynth\ (portable runtime, including python.exe and python312.dll)
+License:   GNU Lesser General Public License, version 2.1 or later
+Copyright: (c) Fredrik Mellbin and contributors
+Source:    https://github.com/vapoursynth/vapoursynth
+Text:      licenses\LICENSE-LGPL-2.1.txt
+
+The runtime is bundled unmodified and driven through a generated script.
+
+
+CPYTHON
+-------
+vapoursynth\python.exe, vapoursynth\python312.dll
+License:   Python Software Foundation License 2.0
+Copyright: (c) 2001-2026 Python Software Foundation
+Text:      vapoursynth\LICENSE-VapourSynth.txt
+
+
+OPEN-SVPFLOW
+------------
+vapoursynth\Lib\site-packages\vapoursynth\plugins\svpflow1_vs.dll and
+svpflow2_vs.dll
+License:   Apache License 2.0
+Source:    https://github.com/Z1xus/open-svpflow
+Text:      licenses\LICENSE-APACHE-2.0.txt
+Note:      the plugins folder also carries LICENSE-open-svpflow.txt, which
+           records the same terms and the upstream URL.
+
+
+LIBRIFE (VapourSynth-RIFE-ncnn-Vulkan)
+--------------------------------------
+vapoursynth\Lib\site-packages\vapoursynth\plugins\librife.dll
+License:   MIT
+Copyright: (c) 2021-2022 HolyWu
+Source:    https://github.com/styler00dollar/VapourSynth-RIFE-ncnn-Vulkan
+           (based on https://github.com/HolyWu/vs-rife)
+
+librife statically includes ncnn:
+  License:   BSD 3-Clause
+  Copyright: (c) 2017 Tencent
+  Source:    https://github.com/Tencent/ncnn
+  Text:      below, under "BSD 3-Clause License Text (ncnn)"
+
+
+RIFE MODEL WEIGHTS
+------------------
+vapoursynth\Lib\site-packages\vapoursynth\plugins\models\rife-v4.25_ensembleFalse
+(flownet.bin, flownet.param)
+License:   MIT
+Copyright: (c) Megvii Inc.
+Source:    https://github.com/hzwer/Practical-RIFE
+
+
+ARTCNN
+------
+Assets\ArtCNN_C4F16.glsl (compiled into the player, used by the upscaler)
+License:   MIT
+Copyright: (c) 2024 Joao Chrisostomo, Kacper Michajlow
+Source:    https://github.com/Artoriuz/ArtCNN
+
+
+ADAPTIVE-SHARPEN
+----------------
+Assets\AdaptiveSharpen.glsl (compiled into the player, used by the upscaler)
+License:   BSD 2-Clause
+Copyright: (c) 2015-2021 bacondither; libplacebo port by igv
+Source:    https://gist.github.com/igv/8a77e4eb8276753b54bb94c1c50c317e
+Text:      below, under "BSD 2-Clause License Text (adaptive-sharpen)"
+
+
+MIT KEMAR HRIR
+--------------
+Assets\HRTF\MIT_KEMAR_normal_pinna.sofa
+Copyright (c) 1994 MIT Media Laboratory.
+Free to use with attribution to Bill Gardner and Keith Martin.
+Distributed in the SOFA format by the SOFA database
+(https://www.sofacoustics.org/).
+
+
+GCC RUNTIME LIBRARIES
+---------------------
+vapoursynth\...\libstdc++-6.dll, libgomp-1.dll, libwinpthread-1.dll
+Distributed under the GNU GPL version 3 with the GCC Runtime Library
+Exception (libstdc++ and libgomp), or under permissive terms for
+libwinpthread. See
+https://gcc.gnu.org/onlinedocs/libstdc++/manual/license.html
+
+
+.NET 10 / WINDOWS PRESENTATION FOUNDATION
+-----------------------------------------
+License:   MIT
+Copyright: (c) .NET Foundation and contributors
+Source:    https://github.com/dotnet/runtime and https://github.com/dotnet/wpf
+
+
+MIT LICENSE TEXT
+----------------
+Applies to librife, the RIFE model weights, ArtCNN and .NET/WPF above; each
+component's copyright line is listed with it.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+BSD 2-CLAUSE LICENSE TEXT (adaptive-sharpen)
+--------------------------------------------
+Copyright (c) 2015-2021, bacondither
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice,
+   this list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE
+LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+POSSIBILITY OF SUCH DAMAGE.
+
+
+BSD 3-CLAUSE LICENSE TEXT (ncnn)
+--------------------------------
+Copyright (c) 2017 Tencent. All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice,
+   this list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its contributors
+   may be used to endorse or promote products derived from this software
+   without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE
+LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+POSSIBILITY OF SUCH DAMAGE.
+
+
+WHISPER.CPP (SPEECH RECOGNITION FOR AUTOMATIC SUBTITLES)
+--------------------------------------------------------
+asr\whisper-cli.exe, asr\libwhisper.dll, asr\ggml.dll, asr\ggml-base.dll,
+asr\ggml-cpu.dll, asr\ggml-vulkan.dll
+License:   MIT (x86 SIMD kernels under the same MIT grant; the Vulkan backend
+           is MIT and statically embeds its compiled shaders)
+Copyright: (c) 2023-2026 Georgi Gerganov and contributors
+Source:    https://github.com/ggml-org/whisper.cpp
+Build:     v1.8.0 source tree, MinGW-w64 GCC, -DGGML_VULKAN=ON, shared libraries
+Text:      licenses\LICENSE-MIT-whispercpp.txt
+
+The engine is a separate program, launched as a child process when automatic
+subtitles are turned on and not running otherwise. The speech model (OpenAI Whisper base.en,
+MIT-licensed weights from the whisper.cpp project) is not bundled: it is
+downloaded from the project's own weight repository, inside the subtitles pack,
+into packages\asr\models on request (see the download line in the subtitles
+card).
+
+GGML
+----
+asr\ggml.dll, ggml-base.dll, ggml-cpu.dll, ggml-vulkan.dll
+License:   MIT
+Copyright: (c) 2023-2026 Georgi Gerganov and contributors
+Source:    https://github.com/ggml-org/ggml
+Text:      licenses\LICENSE-MIT-whispercpp.txt
+
+MINGW-W64 RUNTIME (LIBSTDC++ / LIBGCC / LIBWINPTHREAD)
+-----------------------------------------------------
+asr\libstdc++-6.dll, asr\libgcc_s_seh-1.dll, asr\libwinpthread-1.dll
+License:   GNU General Public License, version 3, with the GCC Runtime Library
+           Exception 3.1 (libstdc++) and the GCC Runtime Library Exception
+           (libgcc); libwinpthread is permissively licensed
+Copyright: (c) 2005-2026 Free Software Foundation, Inc., and the mingw-w64
+           contributors
+Source:    https://gcc.gnu.org/  and  https://www.mingw-w64.org/
+Text:      licenses\LICENSE-GPL-2.0.txt covers the GPL grant; the runtime
+           exception is the one shipped with GCC.
+
+
+CTRANSLATE2 (OFFLINE TRANSLATION RUNTIME)
+-----------------------------------------
+translate\site\ctranslate2\ (ctranslate2.dll, _ext.cp312-win_amd64.pyd and its
+Python package)
+License:   MIT
+Copyright: (c) 2019-2026 OpenNMT contributors
+Source:    https://github.com/OpenNMT/CTranslate2
+Text:      licenses\LICENSE-MIT-ctranslate2.txt
+
+The translator's model is not bundled: NLLB-200 distilled 600M (int8, converted
+by the community and pinned by SHA-256) is downloaded from the project's own
+release repo inside the same subtitles pack as the speech model, into
+packages\translate\model on request.
+
+NLLB-200 DISTILLED 600M (TRANSLATION MODEL)
+-------------------------------------------
+Downloaded, not bundled: packages\translate\model
+License:   Creative Commons Attribution-NonCommercial 4.0 (CC-BY-NC-4.0)
+Copyright: (c) Meta Platforms, Inc. and affiliates
+Source:    https://github.com/facebookresearch/fairseq/tree/nllb
+Text:      https://creativecommons.org/licenses/by-nc/4.0/legalcode
+
+The model is used locally, offline, to translate subtitles. It is not sold and
+not redistributed by the player: it is fetched by the user on request.
+
+COMPUTE PACKS (DOWNLOADED FRAME-GENERATION RUNTIMES)
+----------------------------------------------------
+Not bundled. Downloaded on request into packages\compute-pack\, one archive
+per vendor:
+
+  compute-pack-rocm10.2.zip  AMD     ROCm 10.2.0, torch 2.15.0+rocm10.2.0,
+                                     vsrife 5.7.0
+  compute-pack-cuda13.zip    NVIDIA  CUDA 13.0, torch 2.14.1+cu130,
+                                     vsrife 5.7.0
+Source:  https://github.com/Vyathaen/rife-torch-pack
+Notice:  THIRD-PARTY-NOTICES.txt inside each archive travels with the
+         download and is the authoritative list for what is in it: every
+         component with its version and licence, the vendor terms (MIT and
+         per-component texts for the ROCm wheels; the NVIDIA CUDA Toolkit
+         EULA Attachment A and the cuDNN Software License Agreement for the
+         CUDA libraries), and every licence text under LICENSES\ in the same
+         archive.
+
+The archives are unmodified vendor runtime builds plus the RIFE 4.25 weights.
+They carry no code, binary or asset of this player. The weights are MIT
+(Practical-RIFE / vs-rife, (c) Megvii Inc.), as listed above.
+
+
+TOUR NARRATION AUDIO
+--------------------
+Assets\Tour\01-welcome.wav ... 21-outro.wav
+Assets\Tour\es\  Assets\Tour\fr\  Assets\Tour\hi\
+Assets\Tour\pt\  Assets\Tour\zh\
+License:   Apache License 2.0 (the generating model's licence)
+Copyright: (c) 2025 hexgrad (Kokoro-82M); audio rendered for this player
+Source:    https://huggingface.co/hexgrad/Kokoro-82M
+Text:      licenses\LICENSE-APACHE-2.0.txt
+
+The tour's narration clips are the player's own tour script, spoken by a voice
+generated offline and shipped as plain PCM wav files: the twenty English stops
+beside the app from Kokoro-82M's `af_heart`, and the same twenty lines in each
+spoken language under `Assets\Tour\<id>`. Spanish, French, Hindi, Portuguese and
+Mandarin come from Kokoro-82M (`ef_dora`, `ff_siwis`, `hf_alpha`, `pf_dora`,
+`zf_xiaoxiao`, `bench/tour-audio/render.py lang=<id>`). All were rendered
+2026-11-28. The model is not bundled and nothing is generated at run time; the
+player only plays these files. It plays the set that matches the interface
+language and nothing at all for a language that has none: the tour then runs on
+its captions alone, each held for its reading time, so no language is ever read
+in another's voice. No speech engine is involved.
+
+Arabic, Bengali, Bulgarian, German, Polish, Russian and Urdu have no set: the
+only offline voices that exist for them are older, coarser models, and on
+Bulgarian one of those was heard mispronouncing nearly every word, so nothing is
+shipped for a language that cannot be said properly.
+
+
+SENTENCEPIECE
+-------------
+translate\site\sentencepiece\ and translate\site\sentencepiece.libs\
+License:   Apache License 2.0
+Copyright: (c) 2018 Google Inc.
+Source:    https://github.com/google/sentencepiece
+Text:      licenses\LICENSE-APACHE-2.0.txt
+
+The sentencepiece.libs folder carries the C++ runtime that wheel links against:
+Microsoft Visual C++ redistributable runtime files (msvcp140*, vcomp140*),
+distributed under Microsoft's Visual Studio redistributable terms.
+
+INTEL OPENMP RUNTIME
+--------------------
+translate\site\ctranslate2\libiomp5md.dll
+License:   Intel Simplified Software License (redistributable)
+Copyright: (c) Intel Corporation
+Source:    https://www.intel.com/content/www/us/en/developer/articles/license/onemkl-license-faq.html

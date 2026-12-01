@@ -1,0 +1,32 @@
+{
+  "id": "carbon-fibre",
+  "name": "Carbon Fibre",
+  "look": {
+    "material": "carbon",
+    "icons": "emboss"
+  },
+  "colors": {
+    "background": "#070707",
+    "titleBar": "#0A0A0A",
+    "videoBackground": "#050505",
+    "surface": "#101010",
+    "surfaceAlt": "#151515",
+    "surfaceRaised": "#1C1C1C",
+    "surfaceSunken": "#0C0C0C",
+    "control": "#161616",
+    "hover": "#202020",
+    "pressed": "#262626",
+    "border": "#242424",
+    "borderSoft": "#161616",
+    "text": "#EDEFF2",
+    "textMuted": "#9AA0A6",
+    "textDim": "#6A6F74",
+    "accent": "#8A8F98",
+    "gold": "#C8CDD4",
+    "success": "#7BBF9F",
+    "warning": "#D6B36A",
+    "danger": "#D96A6A",
+    "liveSurface": "#2A1B1B",
+    "watchSurface": "#1C1C1C"
+  }
+}

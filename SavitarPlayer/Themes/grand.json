@@ -1,0 +1,31 @@
+﻿{
+  "id": "grand",
+  "name": "Grand",
+  "colors": {
+    "background": "#0B0710",
+    "titleBar": "#120C18",
+    "videoBackground": "#08050C",
+    "surface": "#171020",
+    "surfaceAlt": "#1E1429",
+    "surfaceRaised": "#2A1B38",
+    "surfaceSunken": "#120C18",
+    "control": "#241831",
+    "hover": "#33223F",
+    "pressed": "#3D2A4B",
+    "border": "#3A2848",
+    "borderSoft": "#241830",
+    "text": "#FFF3F8",
+    "textMuted": "#C9B4D2",
+    "textDim": "#8B7796",
+    "accent": "#FF2E93",
+    "gold": "#FFC24B",
+    "success": "#2FE0B0",
+    "warning": "#FFB03A",
+    "danger": "#FF4D6D",
+    "liveSurface": "#4A1030",
+    "watchSurface": "#22182C"
+  },
+  "look": {
+    "buttons": "grand"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "ember",
+  "name": "Ember",
+  "colors": {
+    "background": "#0E0B09",
+    "titleBar": "#130F0C",
+    "videoBackground": "#0A0806",
+    "surface": "#171412",
+    "surfaceAlt": "#1E1A17",
+    "surfaceRaised": "#26211D",
+    "surfaceSunken": "#1B1613",
+    "control": "#221D19",
+    "hover": "#2F2823",
+    "pressed": "#372F29",
+    "border": "#332B25",
+    "borderSoft": "#241F1B",
+    "text": "#F6F1EA",
+    "textMuted": "#9C9187",
+    "textDim": "#6E655D",
+    "accent": "#B4402A",
+    "gold": "#F2B45C",
+    "success": "#4CD39A",
+    "warning": "#FFBB63",
+    "danger": "#FF6250",
+    "liveSurface": "#3A1D1B",
+    "watchSurface": "#2A2521"
+  }
+}

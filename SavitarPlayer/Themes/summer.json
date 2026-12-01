@@ -1,0 +1,32 @@
+{
+  "id": "summer",
+  "name": "Summer",
+  "look": {
+    "material": "sand",
+    "icons": "draw"
+  },
+  "colors": {
+    "background": "#100F0A",
+    "titleBar": "#14130D",
+    "videoBackground": "#0C0B07",
+    "surface": "#17160F",
+    "surfaceAlt": "#1F1E15",
+    "surfaceRaised": "#28261B",
+    "surfaceSunken": "#13120C",
+    "control": "#212016",
+    "hover": "#2D2B1E",
+    "pressed": "#363325",
+    "border": "#34321F",
+    "borderSoft": "#232218",
+    "text": "#FBF5E4",
+    "textMuted": "#B3A98C",
+    "textDim": "#837A62",
+    "accent": "#D9963F",
+    "gold": "#F2D48A",
+    "success": "#6FC08A",
+    "warning": "#F0B653",
+    "danger": "#E9664F",
+    "liveSurface": "#3A2A1B",
+    "watchSurface": "#2B281B"
+  }
+}

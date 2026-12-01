@@ -1,0 +1,32 @@
+{
+  "id": "winter",
+  "name": "Winter",
+  "look": {
+    "material": "snow",
+    "icons": "frost"
+  },
+  "colors": {
+    "background": "#0A0F15",
+    "titleBar": "#0D1319",
+    "videoBackground": "#070B10",
+    "surface": "#121922",
+    "surfaceAlt": "#17202B",
+    "surfaceRaised": "#1F2A36",
+    "surfaceSunken": "#0F151D",
+    "control": "#18222D",
+    "hover": "#23303D",
+    "pressed": "#2B3A48",
+    "border": "#2A3644",
+    "borderSoft": "#1C2733",
+    "text": "#F2F8FD",
+    "textMuted": "#9DB0C2",
+    "textDim": "#6D8093",
+    "accent": "#5E9FD6",
+    "gold": "#DCEBF7",
+    "success": "#4ED0A5",
+    "warning": "#FFC46B",
+    "danger": "#FF6B7E",
+    "liveSurface": "#352031",
+    "watchSurface": "#243040"
+  }
+}

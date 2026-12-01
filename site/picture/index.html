@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The picture — Savitar Player</title>
+<meta name="description" content="The same shot with and without Savitar Player's picture: sharper details, no stripes in the sky, smoother motion. Side by side, in plain words.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#08070b">
+<link rel="icon" href="../assets/favicon.ico" sizes="any">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">
+      <img src="/assets/savitar.png" alt="" width="34" height="34" class="mark">
+      <span class="word"><b>SAVITAR</b><span>PLAYER</span></span>
+    </a>
+    <nav class="site-nav">
+      <a class="here hide-sm" href="/picture/">The picture</a>
+      <a href="/download/">Download</a>
+      <a href="/changelog/">Changelog</a>
+      <a class="hide-sm" href="https://discord.gg/g5HzuXYPAs">Community</a>
+      <a class="hide-sm" href="https://github.com/Vyathaen/savitar-player-reports/issues">Report a bug</a>
+      <a class="support" href="https://ko-fi.com/savitarmedia" data-goatcounter-click="support/ko-fi">Support</a>
+      <a class="cta" href="/download/">Get latest version</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <div class="wrap grid">
+      <div>
+        <span class="eyebrow">The picture · no jargon</span>
+        <h1>Same film. <em>Better picture.</em></h1>
+        <p class="lede">
+          A player is just the app that puts a video on your screen. Some pictures reach it
+          soft, or with stripes in the sky, or jumpy. Here is what this one does about that —
+          four side-by-side pairs, no technical words.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="/download/">Download for Windows</a>
+          <a class="btn btn-ghost" href="#how-it-compares">How it compares</a>
+        </div>
+      </div>
+      <div class="hero-shot">
+        <img src="../assets/picture/hero.jpg" width="1200" height="675"
+             alt="A close-up frame from the animated short Big Buck Bunny: a ginger squirrel glares at the camera against a clear blue sky">
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Four things, in plain words</h2>
+        <p>Each row is the same shot twice: on the left, a normal player. On the right, this one.</p>
+      </div>
+
+      <div class="fstrip">
+        <div><b>Upscaling</b><span>Small videos on a big screen</span></div>
+        <div><b>Sharpening</b><span>Soft edges made crisp</span></div>
+        <div><b>Debanding</b><span>Smooth skies, no stripes</span></div>
+        <div><b>Frame generation</b><span>24 pictures become 48</span></div>
+      </div>
+
+      <article class="pair">
+        <div class="pair-copy">
+          <span class="pair-no">1</span>
+          <h3>Soft picture, now sharp</h3>
+          <p>
+            <b>What you see:</b> an old or small video stretched over a big screen looks like a
+            photograph printed too large — the edges turn to mush.
+          </p>
+          <p>
+            <b>What this does:</b> instead of only stretching, it guesses the detail that was
+            squeezed out and paints it back in. This is called <b>upscaling</b>.
+          </p>
+        </div>
+        <div class="shots">
+          <figure class="shot">
+            <img src="../assets/picture/upscale-before.jpg" width="1200" height="675" loading="lazy"
+                 alt="A frame from Tears of Steel, stretched from a third of its size: soft and low in detail">
+            <figcaption class="tag tag-before">Normal player</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="../assets/picture/upscale-after.jpg" width="1200" height="675" loading="lazy"
+                 alt="The same frame rebuilt: detail in the face, the hair and the background">
+            <figcaption class="tag tag-after">Savitar Player</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <article class="pair">
+        <div class="pair-copy">
+          <span class="pair-no">2</span>
+          <h3>Blunt edges, now crisp</h3>
+          <p>
+            <b>What you see:</b> faces and letters look slightly out of focus, like a camera that
+            missed the subject.
+          </p>
+          <p>
+            <b>What this does:</b> it finds edges — an eyebrow, a strand of hair, a line of a
+            letter — and makes them stand out again. That is <b>sharpening</b>.
+          </p>
+        </div>
+        <div class="shots">
+          <figure class="shot">
+            <img src="../assets/picture/sharp-before.jpg" width="1200" height="675" loading="lazy"
+                 alt="Three characters from Tears of Steel, softly out of focus">
+            <figcaption class="tag tag-before">Normal player</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="../assets/picture/sharp-after.jpg" width="1200" height="675" loading="lazy"
+                 alt="The same three characters with defined eyes, hair and skin texture">
+            <figcaption class="tag tag-after">Savitar Player</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <article class="pair">
+        <div class="pair-copy">
+          <span class="pair-no">3</span>
+          <h3>Stripes in the sky, now smooth</h3>
+          <p>
+            <b>What you see:</b> a sunset or a dark room shows up as flat bands, like a poster
+            printed with too few colours. It is called <b>banding</b>.
+          </p>
+          <p>
+            <b>What this does:</b> it blends those steps back into a smooth flow, without
+            smearing the rest of the picture. That is <b>debanding</b>.
+          </p>
+        </div>
+        <div class="shots">
+          <figure class="shot">
+            <img src="../assets/picture/deband-before.jpg" width="1200" height="675" loading="lazy"
+                 alt="A desert frame from Sintel with the sky and dunes broken into visible bands">
+            <figcaption class="tag tag-before">Normal player</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="../assets/picture/deband-after.jpg" width="1200" height="675" loading="lazy"
+                 alt="The same desert frame with the sky and dunes as smooth gradients">
+            <figcaption class="tag tag-after">Savitar Player</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <article class="pair">
+        <div class="pair-copy">
+          <span class="pair-no">4</span>
+          <h3>Jumpy motion, now smooth</h3>
+          <p>
+            <b>What you see:</b> a pan across a landscape stutters on a new TV, because films are
+            shot at 24 pictures a second and your screen refreshes 60 times.
+          </p>
+          <p>
+            <b>What this does:</b> it invents the pictures in between — 24 becomes 48 or 72 — so
+            the movement flows. That is <b>frame generation</b>.
+          </p>
+        </div>
+        <div class="shots is-note">
+          <!-- A still cannot show judder, but it can show the sampling: the same
+               quarter second of a pan as the film's six pictures, and again with
+               the pictures in between added. Both rows show one 100x56 window of
+               every picture from the same continuous pan in Tears of Steel (the
+               camera covers about 20 px per picture, so 100 px across the six),
+               at the same position and scale in both - the lower row only takes
+               half as far a step twelve times instead of a full step six times.
+               The window is narrow and sits on the cast-iron lamp post against a
+               lit wall on purpose: a strong vertical edge is what makes each step
+               countable, which the first version's dunes and a whole-frame tile
+               did not give (2026-11-30). The frames in between were interpolated
+               for this picture with minterpolate, not rendered by the player - its
+               own engines are what the changelog measures. -->
+          <figure class="strip">
+            <img src="../assets/picture/pan-24-48.jpg" width="1200" height="226" loading="lazy"
+                 alt="The same quarter second of a canal-side pan twice: above, six pictures of a lamp post and railing sliding past, in large steps; below, twelve pictures of the same view in steps half as large">
+            <figcaption>
+              <b>Top:</b> the quarter second the film gives you, in six pictures.
+              <b>Below:</b> the same quarter second in twelve, each one moving the camera half as
+              far - the movement is the same, the steps between pictures are half the size.
+              Watch the dark lamp post: it crosses a whole picture at a time above, and half a
+              picture at a time below.
+            </figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <p class="note">
+        The first three pairs are <b>made to exaggerate</b> — the left half is the same frame with detail
+        taken out, so the difference survives a phone screen. On a real film the
+        change is smaller, and on a good transfer it can be hard to see at all. The fourth is not
+        exaggerated: those are real frames of a real pan, and the extra pictures in the lower row
+        were interpolated for this page rather than rendered by the player. The numbers this player
+        actually measured are in the <a href="/changelog/">changelog</a>.
+      </p>
+
+      <p class="credit">
+        Frames from <b>Tears of Steel</b> (live action) and <b>Sintel</b> and
+        <b>Big Buck Bunny</b> (animation), all &copy; Blender Foundation and released under
+        <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>:
+        <a href="https://mango.blender.org/">mango.blender.org</a>,
+        <a href="https://durian.blender.org/">durian.blender.org</a> and
+        <a href="https://peach.blender.org/">peach.blender.org</a>. All three are free to
+        download, watch and share, which is why their frames can sit on a page like this one.
+      </p>
+    </div>
+  </section>
+
+  <section id="how-it-compares">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>How it compares</h2>
+        <p>
+          Most players are free because they show you ads, ask for an account, or sell you the
+          good picture as an extra. This one does none of that.
+        </p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="compare">
+          <thead>
+            <tr>
+              <th scope="col">What you get</th>
+              <th scope="col" class="is-ours">Savitar Player</th>
+              <th scope="col">Most free players</th>
+              <th scope="col">Subscription players</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Cost</th><td class="is-ours">Free, every feature</td><td>Free, with ads or upsells</td><td>A monthly fee</td></tr>
+            <tr><th scope="row">Account or key</th><td class="is-ours">None, ever</td><td>Often for extras</td><td>Always</td></tr>
+            <tr><th scope="row">Ads</th><td class="is-ours">None</td><td>Usually</td><td>Sometimes</td></tr>
+            <tr><th scope="row">Sharper small videos (upscaling)</th><td class="is-ours">Yes, built in</td><td>Rarely</td><td>Sometimes</td></tr>
+            <tr><th scope="row">Crisper edges (sharpening)</th><td class="is-ours">Yes, built in</td><td>Sometimes, crude</td><td>Sometimes</td></tr>
+            <tr><th scope="row">Smooth skies (debanding)</th><td class="is-ours">Yes, built in</td><td>Rarely</td><td>Rarely</td></tr>
+            <tr><th scope="row">Smoother motion (frame generation)</th><td class="is-ours">Yes, two engines</td><td>No</td><td>Usually an extra</td></tr>
+            <tr><th scope="row">HDR done right</th><td class="is-ours">Yes, with a calibration card</td><td>Sometimes</td><td>Sometimes</td></tr>
+            <tr><th scope="row">Subtitles in your language</th><td class="is-ours">Yes, on your PC</td><td>No</td><td>Sometimes, online</td></tr>
+            <tr><th scope="row">Save a clip out of a film</th><td class="is-ours">Yes, free</td><td>No</td><td>Often an extra</td></tr>
+            <tr><th scope="row">Works with no internet</th><td class="is-ours">Yes, fully</td><td>Usually</td><td>Needs a check-in</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="note">
+        The right-hand columns describe what free and subscription players commonly offer — apps
+        differ, and no specific product is being judged here. Everything in the Savitar Player
+        column is in the download you can get today, with nothing locked behind a key.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Still not sure?</h2>
+        <p>
+          The player is free and unsigned, so Windows may warn you on the first run — that is
+          normal for software without a paid signing certificate. Uninstall it the same way you
+          would anything else, and nothing of yours is left behind but your own settings.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="/download/">Download for Windows</a>
+          <a class="btn btn-ghost" href="https://discord.gg/g5HzuXYPAs">Ask in the community</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div class="grow">
+    <a class="brand" href="/">
+      <img src="/assets/savitar.png" alt="" width="28" height="28" class="mark">
+      <span class="word"><b>SAVITAR</b><span>PLAYER</span></span>
+    </a>
+        <p>Beta 0.60.85 · licence version 5 · Windows 10 &amp; 11, x64 only.</p>
+      </div>
+      <div class="links">
+        <a class="hide-sm" href="/picture/">The picture</a>
+        <a href="/download/">Download</a>
+        <a href="/changelog/">Changelog</a>
+        <a href="https://discord.gg/g5HzuXYPAs">Community</a>
+        <a href="https://github.com/Vyathaen/savitar-player-reports/issues">Report a bug</a>
+        <a href="https://ko-fi.com/savitarmedia" data-goatcounter-click="support/ko-fi">Tip</a>
+      </div>
+    </div>
+  </div>
+  <script data-goatcounter="https://savitarmedia.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</footer>
+
+</body>
+</html>

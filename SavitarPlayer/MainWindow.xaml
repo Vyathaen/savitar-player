@@ -1,0 +1,1097 @@
+﻿<Window x:Class="SavitarPlayer.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:SavitarPlayer"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:controls="clr-namespace:SavitarPlayer.Controls"
+        mc:Ignorable="d"
+        Title="Savitar Player"
+        Icon="Assets/SavitarPlayer.ico"
+        Width="1280" Height="820" MinWidth="1000" MinHeight="640"
+        WindowStyle="None" ResizeMode="CanResize" AllowsTransparency="False"
+        UseLayoutRounding="True" SnapsToDevicePixels="True"
+        Background="{DynamicResource AppBackgroundBrush}"
+        Foreground="{DynamicResource TextBrush}"
+        AllowDrop="True"
+        Loaded="Window_Loaded"
+        Closing="Window_Closing"
+        SourceInitialized="Window_SourceInitialized"
+        StateChanged="Window_StateChanged"
+        SizeChanged="Window_SizeChanged"
+        PreviewKeyDown="Window_PreviewKeyDown"
+        PreviewMouseMove="Window_MouseMove"
+        PreviewMouseLeftButtonDown="Window_PreviewMouseLeftButtonDown"
+        PreviewMouseLeftButtonUp="Window_PreviewMouseLeftButtonUp"
+        DragOver="Window_DragOver"
+        Drop="Window_Drop">
+
+    <WindowChrome.WindowChrome>
+        <WindowChrome x:Name="Chrome" CaptionHeight="0" ResizeBorderThickness="6" GlassFrameThickness="0"
+                      CornerRadius="0" UseAeroCaptionButtons="False" />
+    </WindowChrome.WindowChrome>
+
+
+    <Border x:Name="RootBorder" Background="{DynamicResource AppBackgroundBrush}"
+            BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0">
+        <!-- Layout rounding belongs on the window root, not just on the bar:
+             the controls row is Auto, so at a fractional DPI its top edge is
+             (window height - bar height) in fractional DIPs and used to
+             alternate a pixel as the window was resized from the top border.
+             Rounding the bar alone left the row's offset unrounded. -->
+        <Grid x:Name="RootGrid" MouseRightButtonUp="RootGrid_MouseRightButtonUp"
+              UseLayoutRounding="True" SnapsToDevicePixels="True">
+            <Grid.RowDefinitions>
+                <RowDefinition x:Name="TitleBarRow" Height="36" />
+                <RowDefinition Height="*" />
+
+                <RowDefinition x:Name="ControlsRow" Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <!-- What the glass looks through (0.60.79): the screen under the
+                 window, captured and softened by GlassBackdrop, sitting under
+                 every row and panel. The theme's surfaces are translucent over
+                 it, so the chrome reads as frosted glass; the veil keeps the
+                 blurred desktop from competing with the text, and is 28 % black
+                 so the desktop reads through (2026-11-29: 55 %, then 40 %). Collapsed for
+                 every look that is not glass, and never an Image in a row that
+                 measures itself - it takes the window, it never asks for one. -->
+            <Grid x:Name="WindowBackdrop" Grid.RowSpan="3" Visibility="Collapsed" IsHitTestVisible="False">
+                <Image x:Name="GlassBackdropImage" Stretch="UniformToFill"
+                       RenderOptions.BitmapScalingMode="HighQuality">
+                    <!-- The snapshot is already a twelfth of the window; this
+                         takes the last of the structure out, so what shows
+                         through is a wash rather than a legible desktop. Every
+                         capture is drawn through it, so the radius is the price
+                         of each refresh as well as the look. -->
+                    <Image.Effect>
+                        <BlurEffect Radius="18" KernelType="Gaussian" RenderingBias="Quality" />
+                    </Image.Effect>
+                </Image>
+                <Border Background="#470E1216" />
+
+            </Grid>
+
+            <!-- The material the theme wears, under every row: a generated tile of
+                 wood, sand, snow, leaves, spring, carbon, metal or anime (see
+                 MaterialTexture), repeated from the window's top left. Painted
+                 through a brush, not placed as an Image, so it takes the window's
+                 size and never asks for one. Empty for a flat palette, which is
+                 what the shipped basic theme still is. -->
+            <Border x:Name="MaterialLayer" Grid.RowSpan="3" IsHitTestVisible="False"
+                    Background="{DynamicResource ThemeMaterialBrush}" />
+
+            <!-- ============================ TITLE BAR ============================ -->
+            <Grid x:Name="TitleBar" Grid.Row="0" Background="{DynamicResource TitleBarBrush}"
+                  MouseLeftButtonDown="TitleBar_MouseLeftButtonDown"
+                  MouseMove="TitleBar_MouseMove"
+                  MouseLeftButtonUp="TitleBar_MouseLeftButtonUp">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <!-- A look may hang its own artwork in the bar (0.60.79). A
+                     slice of the theme's backdrop under the bar's own colour, so
+                     the chrome stays readable while the picture reads as a
+                     poster strip; collapsed for every look without one. -->
+                <Border x:Name="TitleBarArt" Grid.ColumnSpan="3" Visibility="Collapsed" IsHitTestVisible="False">
+                    <!-- Painted, not placed: an Image here would measure its own
+                         height inside a row that has none of its own and push the
+                         bar open (a 720 px bar squeezed the picture to a strip).
+                         A brush takes the bar's size and never asks for one. -->
+                    <Border.Background>
+                        <ImageBrush ImageSource="{DynamicResource ThemeBackdropSource}" Stretch="UniformToFill"
+                                    AlignmentX="Center" AlignmentY="Top" />
+                    </Border.Background>
+                    <Border Background="{DynamicResource TitleBarBrush}" Opacity="0.70" />
+                </Border>
+
+                <StackPanel Orientation="Horizontal" Margin="8,0,0,0" VerticalAlignment="Center">
+                    <Button x:Name="SidebarToggleButton" Style="{StaticResource IconButtonStyle}"
+                            Width="28" Height="28" Content="&#xE700;" Margin="0,0,4,0"
+                            Click="SidebarToggleButton_Click" ToolTip="Show sidebar" />
+                    <Image Width="22" Height="22" Source="Assets/SavitarPlayer.png"
+                           RenderOptions.BitmapScalingMode="HighQuality" ToolTip="Savitar Player" />
+                    <TextBlock Text="Savitar Player" FontFamily="{DynamicResource ThemeDisplayFont}" FontSize="13"
+                               Foreground="{DynamicResource TextBrush}"
+                               FontWeight="SemiBold" Margin="9,0,0,0" VerticalAlignment="Center" />
+                    <!-- The update check, icon only, between the app's name and the
+                         stage badge. Nothing is wired to a server yet, so it logs
+                         what it was asked to do and stays quiet; SetUpdateAvailable
+                         is what turns it green and glows once a check can find one. -->
+                    <Button x:Name="UpdateButton" Style="{StaticResource IconButtonStyle}"
+                            Width="26" Height="26" FontSize="13" Margin="9,0,0,0"
+                            Content="&#xE895;" Click="UpdateButton_Click"
+                            ToolTip="Check for updates" />
+                    <Border Background="{DynamicResource ControlBrush}" CornerRadius="{DynamicResource ThemeCornerControl}" Padding="5,1" Margin="9,0,0,0" VerticalAlignment="Center">
+                        <TextBlock x:Name="VersionBadgeText" FontSize="9" FontWeight="Bold"
+                                   Foreground="{DynamicResource TextMutedBrush}"
+                                   ToolTip="Release stage and version (from the assembly version)" />
+                    </Border>
+                </StackPanel>
+
+                <TextBlock x:Name="TitleMediaText" Grid.Column="1" Text="" Foreground="{DynamicResource TextMutedBrush}"
+                           FontSize="12" VerticalAlignment="Center" HorizontalAlignment="Center"
+                           TextTrimming="CharacterEllipsis" Margin="20,0" />
+
+                <StackPanel Grid.Column="2" Orientation="Horizontal">
+                    <!-- Community: three icon-only buttons - the community server,
+                         a tip, and a bug report. Each is drawn only while its own
+                         address is filled (CommunityLinks; the tip is a link, not a
+                         card, since 2026-11-30), so a build with no server shows the
+                         report button alone rather than a row of buttons that go
+                         nowhere. The tooltips name what the button reaches, never the
+                         service it reaches it on. -->
+                    <StackPanel x:Name="CommunityButtons" Orientation="Horizontal"
+                                VerticalAlignment="Center" Margin="0,0,6,0">
+                        <!-- The Discord mark rather than a speech bubble: the
+                             button opens the community server, and the bubble read
+                             as mail. Stroked like the transport icons, in the
+                             button's own foreground, so it follows the theme and
+                             the hover state (2026-11-29). -->
+                        <Button x:Name="DiscordButton" Style="{StaticResource CommunityServerButtonStyle}"
+                                Width="30" Height="30" Click="DiscordButton_Click" ToolTip="Community"
+                                Visibility="Collapsed">
+                            <Viewbox Width="17" Height="17" Stretch="Uniform">
+                                <Canvas Width="24" Height="24">
+                                    <Path Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                                          StrokeThickness="1.5" StrokeLineJoin="Round"
+                                          StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                          Data="{StaticResource DiscordMarkGeometry}" />
+                                    <Path Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                                          Data="{StaticResource DiscordEyesGeometry}" />
+                                </Canvas>
+                            </Viewbox>
+                        </Button>
+                        <!-- The heart is red on purpose: it is the only button in
+                             the row that asks for something, and a theme-glyph
+                             heart read as one more tool (2026-11-30). -->
+                        <Button x:Name="DonateButton" Style="{StaticResource TipButtonStyle}"
+                                Width="30" Height="30" FontSize="14" Content="&#xEB51;"
+                                Click="DonateButton_Click" ToolTip="Support Savitar Player"
+                                Visibility="Collapsed" />
+                        <Button x:Name="BugReportButton" Style="{StaticResource IconButtonStyle}"
+                                Width="30" Height="30" FontSize="14" Content="&#xEBE8;"
+                                Click="BugReportButton_Click" ToolTip="Report a bug"
+                                Visibility="Collapsed" />
+                    </StackPanel>
+                    <Button x:Name="MinimizeButton" Style="{StaticResource WindowButtonStyle}" Content="&#xE921;"
+                            Click="MinimizeButton_Click" ToolTip="Minimize" />
+                    <Button x:Name="MaximizeButton" Style="{StaticResource WindowButtonStyle}" Content="&#xE922;"
+                            Click="MaximizeButton_Click" ToolTip="Maximize" />
+                    <!-- Same slot as the fullscreen bar's exit button, so both
+                         layouts read the same: Minimize | Maximize | Fullscreen | Close. -->
+                    <Button x:Name="FullscreenButton" Style="{StaticResource WindowButtonStyle}" Content="&#xE740;"
+                            Click="FullscreenButton_Click" ToolTip="Fullscreen (Enter)" />
+                    <Button x:Name="CloseButton" Style="{StaticResource CloseButtonStyle}" Content="&#xE8BB;"
+                            Click="CloseButton_Click" ToolTip="Close" />
+                </StackPanel>
+            </Grid>
+
+            <!-- ============================ MAIN AREA ============================ -->
+            <Grid x:Name="MainGrid" Grid.Row="1">
+
+                <!-- The column the flyout occupies, painted by the window rather
+                     than by the popup. The flyout is a WPF popup - its own layered
+                     window - and the film used to run underneath it: wherever the
+                     popup had no opaque pixel the picture came through, which the
+                     2026-11-25 stress round photographed as a band of colour bars
+                     across the column, dark above and below it. Nothing but this
+                     backdrop sits there now (0.60.34). -->
+                <!-- Its width comes from SidebarView.ColumnWidth in
+                     ApplySidebarColumn, the same number the flyout and the
+                     picture's inset use - never a second copy of 320. -->
+                <Border x:Name="SidebarBackdrop" HorizontalAlignment="Left"
+                        Background="{DynamicResource VideoBackgroundBrush}" BorderBrush="{DynamicResource BorderBrush}"
+                        BorderThickness="0,0,1,0" Visibility="Collapsed"
+                        IsHitTestVisible="False" />
+
+                <!-- Video: the whole width until the flyout opens, then the area
+                     beside it, so the picture's left edge is the flyout's edge -->
+                <Grid x:Name="VideoAreaGrid" Margin="0">
+                    <Border x:Name="VideoFrame" Background="Black" BorderBrush="{DynamicResource BorderSoftBrush}"
+                            BorderThickness="0" CornerRadius="0" ClipToBounds="True">
+                        <Grid>
+                            <controls:MpvVideoHost x:Name="VideoHost" Visibility="Collapsed" />
+
+                            <!-- (The held frame is a Popup further down: WPF cannot paint
+                                 over the hosted video HWND, so an Image here was never
+                                 once on screen - measured 0.60.36, 4.0-7.4 s of black.) -->
+
+                            <!-- Photo mode: the whole surface is one image. No mpv
+                                 child window, no generated frames, no timeline. -->
+                            <Image x:Name="PhotoView" Stretch="Uniform" Visibility="Collapsed"
+                                   RenderOptions.BitmapScalingMode="HighQuality" />
+
+                            <!-- One flat colour, no ramp. The radial wash this
+                                 replaced was a 30-level alpha gradient, which WPF
+                                 interpolates in 8 bits and therefore draws as
+                                 rings; the grain that hid those rings read as
+                                 noise across the whole empty window, which is the
+                                 one artefact a player with a deband stage must
+                                 not show. A surface with no ramp has nothing to
+                                 dither and nothing to band (0.60.56). -->
+                            <Grid x:Name="IdleOverlay" Background="{DynamicResource VideoBackgroundBrush}">
+                                <!-- A theme's look may bring artwork (0.60.78). It
+                                     lives here, on the empty screen, because the
+                                     picture is the background while a film plays;
+                                     the scrim is a flat colour, never a ramp, so
+                                     nothing here can band. Both are unresolved
+                                     resources until a look installs them. -->
+                                <Image Source="{DynamicResource ThemeBackdropSource}" Stretch="UniformToFill"
+                                       RenderOptions.BitmapScalingMode="HighQuality" IsHitTestVisible="False" />
+                                <Border Background="{DynamicResource ThemeBackdropScrimBrush}" IsHitTestVisible="False" />
+                                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="420">
+                                    <Border Width="76" Height="76" CornerRadius="{DynamicResource ThemeCornerBadge}" Background="{DynamicResource ControlBrush}"
+                                            HorizontalAlignment="Center">
+                                        <TextBlock Text="&#xE714;" FontFamily="{StaticResource IconFont}" FontSize="32"
+                                                   Foreground="{DynamicResource Accent2Brush}" HorizontalAlignment="Center"
+                                                   VerticalAlignment="Center" />
+                                    </Border>
+                                    <!-- Wrapped, not clipped: the same line is
+                                         half again as long in some packs
+                                         (2026-11-28). -->
+                                    <TextBlock Text="Drop a video or photo to start" FontFamily="{DynamicResource ThemeDisplayFont}"
+                                               FontSize="24" Foreground="{DynamicResource TextBrush}"
+                                               FontWeight="SemiBold" HorizontalAlignment="Center"
+                                               TextWrapping="Wrap" TextAlignment="Center"
+                                               Margin="0,20,0,0" />
+                                    <TextBlock Text="MP4, MKV, WEBM, MOV, AVI and more. Stills open in photo mode."
+                                               FontSize="12" Foreground="{DynamicResource TextMutedBrush}"
+                                               HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap"
+                                               Margin="0,8,0,0" />
+                                    <Button Content="Open a file" Width="150" Height="40" Margin="0,22,0,0"
+                                            Style="{StaticResource AccentButtonStyle}"
+                                            Click="OpenFileButton_Click">
+                                    </Button>
+                                    <!-- A pack being fetched on a first launch: the
+                                         only line the empty screen adds, and only
+                                         while something is actually happening. -->
+                                    <TextBlock x:Name="LanguageNoticeText" FontSize="11"
+                                               Foreground="{DynamicResource TextMutedBrush}"
+                                               HorizontalAlignment="Center" Margin="0,12,0,0"
+                                               Visibility="Collapsed" />
+                                </StackPanel>
+                            </Grid>
+                        </Grid>
+                    </Border>
+
+                    <!-- Photo mode navigation: big side arrows, hidden otherwise. -->
+                    <Button x:Name="PhotoPrevButton" Style="{StaticResource PhotoNavStyle}"
+                            HorizontalAlignment="Left" VerticalAlignment="Center" Margin="16,0,0,0"
+                            Visibility="Collapsed" Click="PhotoPrevButton_Click"
+                            Content="&#xE76B;" ToolTip="Previous photo (Left)" />
+                    <Button x:Name="PhotoNextButton" Style="{StaticResource PhotoNavStyle}"
+                            HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,16,0"
+                            Visibility="Collapsed" Click="PhotoNextButton_Click"
+                            Content="&#xE76C;" ToolTip="Next photo (Right)" />
+
+                    <Popup x:Name="VideoMenuPopup" Placement="MousePoint" StaysOpen="False"
+                           AllowsTransparency="True" PopupAnimation="Fade">
+                        <Border Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}"
+                                BorderThickness="1" CornerRadius="{DynamicResource ThemeCornerCard}" Padding="6" MinWidth="250"
+                                MaxHeight="640">
+                            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                                <StackPanel x:Name="VideoMenuPanel" />
+                            </ScrollViewer>
+                        </Border>
+                    </Popup>
+                </Grid>
+
+                <!-- Sidebar flyout: overlays the video instead of taking a column -->
+                <!-- The flyout's content is a SidebarView, built the first
+                     time the sidebar is shown so its XAML is not parsed during
+                     the window's own InitializeComponent. -->
+                <!-- PopupAnimation=None on purpose: WPF's Slide comes down from the
+                     target's top edge, so the flyout used to arrive top to bottom
+                     while the picture snapped sideways. The push is the motion now -
+                     the column, the backdrop and the picture's inset run one ramp
+                     left to right (0.60.47). -->
+                <Popup x:Name="SidebarPopup" PlacementTarget="{Binding ElementName=MainGrid}"
+                       Placement="Relative" HorizontalOffset="0" VerticalOffset="0"
+                       StaysOpen="True" AllowsTransparency="True" PopupAnimation="None"
+                       Opened="SidebarPopup_Opened"
+                       Closed="SidebarPopup_Closed" PreviewKeyDown="SidebarPopup_PreviewKeyDown" />
+
+                <!-- The last painted frame, held over an mpv restart.
+
+                     It is a Popup, not an Image in the video grid: the picture is
+                     an HwndHost and WPF cannot paint over it, and the host window
+                     itself erases to black, so an Image in that grid was never on
+                     screen once (0.60.36 measured 4.0-7.4 s of black over the whole
+                     warm-up). A popup is its own layered window above the host - the
+                     same escape the fullscreen bars use - and it is click-through, so
+                     the warm-up still takes clicks. It is never topmost: it covers
+                     this window's own video, not the desktop (0.60.22). -->
+                <Popup x:Name="RestartPosterPopup"
+                       PlacementTarget="{Binding ElementName=VideoFrame}"
+                       Placement="Relative" HorizontalOffset="0" VerticalOffset="0"
+                       StaysOpen="True" AllowsTransparency="True" PopupAnimation="None"
+                       Opened="RestartPosterPopup_Opened" Closed="RestartPosterPopup_Closed">
+                    <Grid x:Name="RestartPosterSurface" Background="Transparent"
+                          IsHitTestVisible="False" Focusable="False">
+                        <Image x:Name="RestartPoster" Stretch="Uniform" IsHitTestVisible="False"
+                               RenderOptions.BitmapScalingMode="HighQuality" />
+                    </Grid>
+                </Popup>
+
+                <!-- Fullscreen chrome: revealed when the cursor reaches the top.
+
+                     PopupAnimation=None on purpose: WPF's own Fade is a second
+                     clock next to the bar's ramp, so the bar would fade in twice
+                     and arrive without its travel. The ramp is the motion, the
+                     same one the sidebar push uses (0.60.48). -->
+                <Popup x:Name="FullscreenTopBarPopup" PlacementTarget="{Binding ElementName=VideoAreaGrid}"
+                       Placement="Relative" HorizontalOffset="0" VerticalOffset="0"
+                       StaysOpen="True" AllowsTransparency="True" PopupAnimation="None">
+                    <Border x:Name="FullscreenTopBar" Height="36" Background="{DynamicResource VideoBackgroundBrush}"
+                            BorderThickness="0"
+                            PreviewMouseLeftButtonDown="FullscreenTopBar_PreviewMouseLeftButtonDown"
+                            PreviewMouseMove="FullscreenTopBar_PreviewMouseMove"
+                            PreviewMouseLeftButtonUp="FullscreenTopBar_PreviewMouseLeftButtonUp">
+                      <!-- The bar arrives from the screen's top edge: one ramp
+                           number is its travel and its fade, so it descends onto
+                           the picture instead of appearing on it. The popup's own
+                           window edge clips it on the way, and in fullscreen that
+                           edge is the screen's (0.60.48). -->
+                      <Border.RenderTransform>
+                        <TranslateTransform x:Name="FullscreenTopBarSlide" />
+                      </Border.RenderTransform>
+                      <!-- The divider is a child, not the Border's own bottom edge:
+                           a 1 DIP border is laid out inside a box whose painted
+                           background stops above it, so at 150 % the overlay read
+                           52 px against the windowed bar's 54 and the bars differed
+                           by a hairline nobody could see. Inside the 36 DIP, the
+                           painted bar is 36 DIP in both modes. -->
+                      <Grid>
+                        <Grid Margin="12,0,0,0">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <Button x:Name="FullscreenSidebarToggleButton"
+                                        Style="{StaticResource IconButtonStyle}" Width="28" Height="28"
+                                        Content="&#xE700;" Margin="0,0,8,0"
+                                        Click="SidebarToggleButton_Click" ToolTip="Show sidebar"
+                                        Focusable="False" />
+                                <Image Width="22" Height="22" Source="Assets/SavitarPlayer.png"
+                                       RenderOptions.BitmapScalingMode="HighQuality" />
+                                <TextBlock Text="Savitar Player" FontFamily="{DynamicResource ThemeDisplayFont}" FontSize="13"
+                                           Foreground="{DynamicResource TextBrush}"
+                                           FontWeight="SemiBold" Margin="8,0,0,0" VerticalAlignment="Center" />
+                                <Border Background="{DynamicResource ControlBrush}" CornerRadius="{DynamicResource ThemeCornerControl}" Padding="5,1" Margin="10,0,0,0"
+                                        VerticalAlignment="Center">
+                                    <TextBlock Text="Esc exits fullscreen" FontSize="9.5"
+                                               Foreground="{DynamicResource TextMutedBrush}" />
+                                </Border>
+                            </StackPanel>
+
+                            <!-- The close button reaches the screen's own top-right
+                                 corner: no margin to its right and no gap above it,
+                                 so the corner pixel is the button, the way a
+                                 maximized window's caption close is. Inset by 6 px
+                                 and 2 px, the corner was a dead spot that revealed
+                                 the bar and then ignored the click. -->
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Stretch">
+                                <Button Style="{StaticResource FullscreenButtonStyle}" Content="&#xE921;"
+                                        Click="FullscreenMinimize_Click" ToolTip="Minimize" Focusable="False" />
+                                <Button Style="{StaticResource FullscreenButtonStyle}" Content="&#xE923;"
+                                        Click="FullscreenRestore_Click" ToolTip="Restore window" Focusable="False" />
+                                <Button Style="{StaticResource FullscreenButtonStyle}" Content="&#xE73F;"
+                                        Click="FullscreenExitButton_Click" ToolTip="Exit fullscreen (Esc)"
+                                        Focusable="False" />
+                                <Button Style="{StaticResource CloseButtonStyle}" Width="46"
+                                        VerticalAlignment="Stretch"
+                                        Content="&#xE8BB;" Click="FullscreenClose_Click" ToolTip="Close"
+                                        Focusable="False" />
+                            </StackPanel>
+                        </Grid>
+                        <Border Height="1" VerticalAlignment="Bottom" Background="{DynamicResource HairlineBrush}"
+                                IsHitTestVisible="False" />
+                      </Grid>
+                    </Border>
+                </Popup>
+
+                <!-- Fullscreen bottom controls: the normal controls bar is
+                     reparented here so HwndHost airspace cannot cover it -->
+                <Popup x:Name="FullscreenBottomBarPopup" PlacementTarget="{Binding ElementName=VideoAreaGrid}"
+                       Placement="Relative" HorizontalOffset="0" VerticalOffset="0"
+                       StaysOpen="True" AllowsTransparency="True" PopupAnimation="None">
+                    <Border x:Name="FullscreenBottomBarChrome" Background="{DynamicResource VideoBackgroundBrush}"
+                            BorderBrush="{DynamicResource HairlineBrush}" BorderThickness="0">
+                        <!-- The mirror of the top bar: it rises out of the bottom
+                             edge on the same ramp (0.60.48). -->
+                        <Border.RenderTransform>
+                            <TranslateTransform x:Name="FullscreenBottomBarSlide" />
+                        </Border.RenderTransform>
+                        <ContentControl x:Name="FullscreenBottomBarHost" />
+                    </Border>
+                </Popup>
+
+                <!-- Subtitle flyout -->
+                <Popup x:Name="SubtitlePopup" StaysOpen="True" AllowsTransparency="True"
+                       PopupAnimation="Fade" PreviewKeyDown="SubtitlePopup_PreviewKeyDown">
+                    <Border Width="360" Background="{DynamicResource SurfaceBrush}"
+                            BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
+                            CornerRadius="{DynamicResource ThemeCornerCard}" Padding="6">
+                        <ScrollViewer MaxHeight="640" VerticalScrollBarVisibility="Auto"
+                                      HorizontalScrollBarVisibility="Disabled">
+                        <StackPanel>
+                            <Grid Margin="10,6,6,2">
+                                <TextBlock Text="SUBTITLES" FontSize="10" FontWeight="SemiBold"
+                                           Foreground="{DynamicResource TextDimBrush}" VerticalAlignment="Center" />
+                                <Button Style="{StaticResource IconButtonStyle}" Width="28" Height="28"
+                                        Content="&#xE8BB;" FontSize="10" HorizontalAlignment="Right"
+                                        Click="SubtitlePopupClose_Click" ToolTip="Close" Focusable="False" />
+                            </Grid>
+
+                            <CheckBox x:Name="SubtitleVisibilityToggle" Style="{StaticResource CheckBoxStyle}"
+                                      Content="Show subtitles" Margin="10,4,10,6" Focusable="False"
+                                      Checked="SubtitleVisibilityToggle_Changed"
+                                      Unchecked="SubtitleVisibilityToggle_Changed" />
+
+                            <ScrollViewer MaxHeight="250" VerticalScrollBarVisibility="Auto"
+                                          HorizontalScrollBarVisibility="Disabled">
+                                <StackPanel x:Name="SubtitleTrackPanel" />
+                            </ScrollViewer>
+
+                            <Border Height="1" Background="{DynamicResource BorderSoftBrush}" Margin="8,6,8,6" />
+
+                            <Border Height="1" Background="{DynamicResource BorderSoftBrush}" Margin="8,8,8,8" />
+
+                            <!-- Automatic speech: off by default and inert while
+                                 off, with one pack for every model and the
+                                 translator. -->
+                            <local:SubtitlesCard x:Name="SubtitlesCard" Margin="4,0,4,4" />
+
+                            <Border Height="1" Background="{DynamicResource BorderSoftBrush}" Margin="8,6,8,6" />
+
+                            <Button Style="{StaticResource MenuButtonStyle}" Focusable="False"
+                                    Click="LoadSubtitleButton_Click">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="&#xE8E5;" FontFamily="{StaticResource IconFont}" FontSize="12"
+                                               Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" />
+                                    <TextBlock Text="Load subtitle file…" Margin="8,0,0,0" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </Button>
+
+                            <!-- Preferred languages, as mpv's own lists (eng,en).
+                                 They are launch arguments, so a change applies to
+                                 the next file rather than the one playing. -->
+                            <Grid Margin="10,4,10,2">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="72" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="Audio lang" FontSize="11"
+                                           Foreground="{DynamicResource TextMutedBrush}"
+                                           VerticalAlignment="Center" />
+                                <TextBox x:Name="AudioLanguageBox" Grid.Column="1" FontSize="11"
+                                         Background="{DynamicResource SurfaceSunkenBrush}" Foreground="{DynamicResource TextBrush}"
+                                         BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
+                                         CaretBrush="{DynamicResource TextBrush}" Padding="6,3"
+                                         ToolTip="Preferred audio languages, e.g. eng,en — empty lets mpv choose"
+                                         LostFocus="TrackLanguageBox_LostFocus" />
+                            </Grid>
+                            <Grid Margin="10,4,10,8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="72" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="Sub lang" FontSize="11"
+                                           Foreground="{DynamicResource TextMutedBrush}"
+                                           VerticalAlignment="Center" />
+                                <TextBox x:Name="SubtitleLanguageBox" Grid.Column="1" FontSize="11"
+                                         Background="{DynamicResource SurfaceSunkenBrush}" Foreground="{DynamicResource TextBrush}"
+                                         BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
+                                         CaretBrush="{DynamicResource TextBrush}" Padding="6,3"
+                                         ToolTip="Preferred subtitle languages, e.g. eng,en — empty lets mpv choose"
+                                         LostFocus="TrackLanguageBox_LostFocus" />
+                            </Grid>
+
+                            <Grid Margin="10,8,10,3">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="Delay" FontSize="11" Foreground="{DynamicResource TextMutedBrush}"
+                                           VerticalAlignment="Center" />
+                                <TextBlock x:Name="SubtitleDelayText" Grid.Column="1" Text="0.0 s"
+                                           FontSize="11" Foreground="{DynamicResource TextBrush}"
+                                           Margin="8,0" VerticalAlignment="Center" />
+                                <StackPanel Grid.Column="2" Orientation="Horizontal">
+                                    <Button Content="−0.5" Style="{StaticResource MenuOptionStyle}"
+                                            Width="50" Height="26" Margin="2" FontSize="10"
+                                            Click="SubtitleDelayMinusLarge_Click" Focusable="False" />
+                                    <Button Content="−0.1" Style="{StaticResource MenuOptionStyle}"
+                                            Width="50" Height="26" Margin="2" FontSize="10"
+                                            Click="SubtitleDelayMinus_Click" Focusable="False" />
+                                    <Button Content="0" Style="{StaticResource MenuOptionStyle}"
+                                            Width="38" Height="26" Margin="2" FontSize="10"
+                                            Click="SubtitleDelayReset_Click" Focusable="False" />
+                                    <Button Content="+0.1" Style="{StaticResource MenuOptionStyle}"
+                                            Width="50" Height="26" Margin="2" FontSize="10"
+                                            Click="SubtitleDelayPlus_Click" Focusable="False" />
+                                    <Button Content="+0.5" Style="{StaticResource MenuOptionStyle}"
+                                            Width="50" Height="26" Margin="2" FontSize="10"
+                                            Click="SubtitleDelayPlusLarge_Click" Focusable="False" />
+                                </StackPanel>
+                            </Grid>
+
+                            <Grid Margin="10,3,10,8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="Text size" FontSize="11" Foreground="{DynamicResource TextMutedBrush}"
+                                           VerticalAlignment="Center" />
+                                <TextBlock x:Name="SubtitleSizeText" Grid.Column="1" Text="100%"
+                                           FontSize="11" Foreground="{DynamicResource TextBrush}"
+                                           Margin="8,0" VerticalAlignment="Center" />
+                                <StackPanel Grid.Column="2" Orientation="Horizontal">
+                                    <Button Content="A−" Style="{StaticResource MenuOptionStyle}"
+                                            Width="50" Height="26" Margin="2" FontSize="10"
+                                            Click="SubtitleSizeMinus_Click" Focusable="False" />
+                                    <Button Content="A+" Style="{StaticResource MenuOptionStyle}"
+                                            Width="50" Height="26" Margin="2" FontSize="10"
+                                            Click="SubtitleSizePlus_Click" Focusable="False" />
+                                </StackPanel>
+                            </Grid>
+                        </StackPanel>
+                        </ScrollViewer>
+                    </Border>
+                </Popup>
+
+                <!-- Volume readout over the video: shown while the level changes and
+                     fading out after a moment. A Popup is its own window, so the mpv
+                     child window cannot cover it. -->
+                <Popup x:Name="VolumeNoticePopup" PlacementTarget="{Binding ElementName=VideoFrame}"
+                       Placement="Relative" StaysOpen="True" AllowsTransparency="True"
+                       PopupAnimation="Fade" IsHitTestVisible="False" Focusable="False">
+                    <Border x:Name="VolumeNotice" Background="{DynamicResource PillBrush}"
+                            BorderBrush="{DynamicResource BorderStrongBrush}" BorderThickness="1" CornerRadius="{DynamicResource ThemeCornerControl}"
+                            Padding="14,8">
+                        <TextBlock x:Name="VolumeNoticeText" Text="Volume 100%" FontSize="15"
+                                   FontWeight="SemiBold" Foreground="{DynamicResource TextBrush}" />
+                    </Border>
+                </Popup>
+
+                <!-- Playback speed fan, opened from the chip beside the duration.
+                     A Popup is its own window, so the mpv child window cannot
+                     cover it. The chips are built in code, one list owning both
+                     the speeds and the accent on the current one. -->
+                <Popup x:Name="SpeedFanPopup" PlacementTarget="{Binding ElementName=SpeedButton}"
+                       Placement="Left" StaysOpen="False" AllowsTransparency="True"
+                       PopupAnimation="Fade" HorizontalOffset="-4">
+                    <Border Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}"
+                            BorderThickness="1" CornerRadius="{DynamicResource ThemeCornerCard}" Padding="6">
+                        <StackPanel x:Name="SpeedFanPanel" />
+                    </Border>
+                </Popup>
+
+                <!-- Transient status toast for errors and confirmations -->
+                <Popup x:Name="StatusToastPopup" PlacementTarget="{Binding ElementName=RootBorder}"
+                       Placement="Relative" StaysOpen="True" AllowsTransparency="True"
+                       PopupAnimation="Fade">
+                    <Border Width="520" Background="{DynamicResource PillBrush}" BorderBrush="{DynamicResource BorderBrush}"
+                            BorderThickness="1" CornerRadius="{DynamicResource ThemeCornerCard}" Padding="16,10" IsHitTestVisible="False">
+                        <TextBlock x:Name="StatusToastText" FontSize="12"
+                                   Foreground="{DynamicResource TextBrush}" TextWrapping="Wrap" />
+                    </Border>
+                </Popup>
+
+            </Grid>
+
+            <!-- ============================ CONTROLS ============================ -->
+            <!-- No separator along the top: the bar sits straight against the video. -->
+            <Border x:Name="ControlsBar" Grid.Row="2" Background="{DynamicResource VideoBackgroundBrush}"
+                    BorderBrush="{DynamicResource BorderSoftBrush}" BorderThickness="0"
+                    UseLayoutRounding="True" SnapsToDevicePixels="True"
+                    PreviewMouseLeftButtonDown="ControlsBar_PreviewMouseLeftButtonDown">
+                <Grid Margin="20,3,20,5">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <!-- The same poster strip on the transport bar, dimmer than
+                         the title's because the timeline and the transport sit
+                         on it (0.60.79). Out to the bar's own edges. -->
+                    <Border x:Name="ControlsBarArt" Grid.RowSpan="2" Margin="-20,-3,-20,-9"
+                            Visibility="Collapsed" IsHitTestVisible="False">
+                        <Border.Background>
+                            <ImageBrush ImageSource="{DynamicResource ThemeBackdropSource}" Stretch="UniformToFill"
+                                        AlignmentX="Center" AlignmentY="Bottom" />
+                        </Border.Background>
+                        <Border Background="{DynamicResource VideoBackgroundBrush}" Opacity="0.70" />
+                    </Border>
+
+                    <Grid x:Name="TimelineBar" Grid.Row="0" MouseLeftButtonDown="TimelineBar_MouseLeftButtonDown"
+                          MouseMove="TimelineBar_MouseMove" MouseLeave="TimelineBar_MouseLeave">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock x:Name="CurrentTimeText" Text="00:00" FontSize="13"
+                                   Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center"
+                                   Width="42" />
+                        <Slider x:Name="SeekSlider" Grid.Column="1" Style="{StaticResource TimelineSliderStyle}"
+                                Minimum="0" Maximum="1" Value="0"                                 Margin="8,0" IsMoveToPointEnabled="True"
+                                Cursor="Hand"
+                                PreviewMouseLeftButtonUp="SeekSlider_PreviewMouseLeftButtonUp"
+                                ValueChanged="SeekSlider_ValueChanged" />
+                        <!-- Speed sits where the eye already is, in the gap left of
+                             the duration, and fans out on a click. -->
+                        <Button x:Name="SpeedButton" Grid.Column="2" Content="1×"
+                                Style="{StaticResource ModeOptionStyle}"
+                                Width="44" Height="20" FontSize="12" Margin="6,0,0,0"
+                                ToolTip="Playback speed · 1× (click for 0.25×–4×)"
+                                Click="SpeedButton_Click" />
+                        <!-- The total sits centred in the whole gap between the speed
+                             pill and the bar's right edge. The bar's own 20 DIP margin
+                             used to sit to the right of a 42 DIP, right-aligned box, so
+                             the readout hugged the pill and the visible space was all on
+                             the outside (2026-11-26). The box now reaches the bar's edge
+                             and centres its digits in that gap. -->
+                        <TextBlock x:Name="DurationText" Grid.Column="3" Text="00:00" FontSize="13"
+                                   Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center"
+                                   Width="63" Margin="0,0,-20,0" TextAlignment="Center" />
+                        <!-- Audio waveform + trim selection. Hit-test is off so the slider
+                             beneath keeps receiving presses unchanged; the waveform is
+                             always on screen, dimmed outside Trim Mode. -->
+                        <Canvas x:Name="TrimWaveformCanvas" Grid.Column="1" Margin="8,0" IsHitTestVisible="False"
+                                HorizontalAlignment="Stretch" VerticalAlignment="Stretch" />
+                        <!-- Draggable borders of the marked zone. The canvas itself has no
+                             background, so only the two handles take the mouse and every
+                             other press falls through to the slider for seeking. -->
+                        <Canvas x:Name="TrimHandleCanvas" Grid.Column="1" Margin="8,0" IsHitTestVisible="True"
+                                HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+                            <Border x:Name="TrimInHandle" Width="12" Background="Transparent" Visibility="Collapsed"
+                                    Cursor="SizeWE" ToolTip="Drag to move the clip start"
+                                    MouseEnter="TrimHandle_MouseEnter"
+                                    MouseLeave="TrimHandle_MouseLeave"
+                                    MouseLeftButtonDown="TrimHandle_MouseLeftButtonDown"
+                                    MouseMove="TrimHandle_MouseMove"
+                                    MouseLeftButtonUp="TrimHandle_MouseLeftButtonUp"
+                                    LostMouseCapture="TrimHandle_LostMouseCapture">
+                                <Rectangle Width="3" Fill="{DynamicResource Accent2Brush}" IsHitTestVisible="False"
+                                           HorizontalAlignment="Center" VerticalAlignment="Stretch"
+                                           RadiusX="1.5" RadiusY="1.5" />
+                            </Border>
+                            <Border x:Name="TrimOutHandle" Width="12" Background="Transparent" Visibility="Collapsed"
+                                    Cursor="SizeWE" ToolTip="Drag to move the clip end"
+                                    MouseEnter="TrimHandle_MouseEnter"
+                                    MouseLeave="TrimHandle_MouseLeave"
+                                    MouseLeftButtonDown="TrimHandle_MouseLeftButtonDown"
+                                    MouseMove="TrimHandle_MouseMove"
+                                    MouseLeftButtonUp="TrimHandle_MouseLeftButtonUp"
+                                    LostMouseCapture="TrimHandle_LostMouseCapture">
+                                <Rectangle Width="3" Fill="{DynamicResource Accent2Brush}" IsHitTestVisible="False"
+                                           HorizontalAlignment="Center" VerticalAlignment="Stretch"
+                                           RadiusX="1.5" RadiusY="1.5" />
+                            </Border>
+                        </Canvas>
+                        <!-- Chapter marks: one tick per chapter, positioned as a
+                             fraction of the bar so it tracks every resize. Like the
+                             trim handles, only the marks themselves take the mouse;
+                             the canvas has no background, so a press between two
+                             marks still seeks through to the slider. -->
+                        <Canvas x:Name="ChapterMarksCanvas" Grid.Column="1" Margin="8,0"
+                                IsHitTestVisible="True" HorizontalAlignment="Stretch"
+                                VerticalAlignment="Stretch" />
+                        <!-- Playhead marker: a thin caret, the way a text field's
+                             caret marks its insertion point. The old readout pill was
+                             wide enough that a press on the bar near the playhead
+                             grabbed the pill instead of seeking there, which made a
+                             small correction impossible. A 3 px caret leaves the bar
+                             either side of the playhead pressable, and the clock at
+                             the left of the bar already reads the time. Positioned in
+                             UpdatePlayhead.
+
+                             The host is a plain rectangle a little wider than the
+                             caret, so the caret can still be grabbed and dragged; its
+                             transparent background takes the press, while the caret
+                             itself does not (a Border's hit test follows its rounded
+                             outline). -->
+                        <Grid x:Name="PlayheadHost" Grid.Column="1" Width="9"
+                              Margin="8,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center"
+                              Background="Transparent" Visibility="Collapsed" Cursor="SizeWE"
+                              MouseMove="Playhead_MouseMove"
+                              MouseLeftButtonUp="Playhead_MouseLeftButtonUp"
+                              LostMouseCapture="Playhead_LostMouseCapture">
+                            <Border x:Name="Playhead" Width="3" Height="16" CornerRadius="1.5"
+                                    Background="{DynamicResource TextBrush}"
+                                    HorizontalAlignment="Center" VerticalAlignment="Center"
+                                    IsHitTestVisible="False" />
+                        </Grid>
+                        <!-- Hover readout: the time under the pointer. Placed
+                             relative to the slider and repositioned on every
+                             mouse move, because a MousePoint popup is anchored
+                             once when it opens and then never follows the
+                             pointer. -->
+                        <Popup x:Name="TimelineHoverPopup" Placement="Relative"
+                               PlacementTarget="{Binding ElementName=SeekSlider}"
+                               AllowsTransparency="True" StaysOpen="True" IsHitTestVisible="False">
+                            <Border x:Name="TimelineHoverBorder" Background="{DynamicResource PillBrush}"
+                                    BorderBrush="{DynamicResource BorderBrush}"
+                                    BorderThickness="1" CornerRadius="{DynamicResource ThemeCornerControl}" Padding="6">
+                                <StackPanel>
+                                    <!-- The frame under the pointer, decoded on
+                                         demand by ffmpeg and cached per second. -->
+                                    <Border x:Name="TimelineHoverFrame" CornerRadius="3"
+                                            ClipToBounds="True" Background="{DynamicResource VideoBackgroundBrush}">
+                                        <Image x:Name="TimelineHoverImage" Width="320" Height="180"
+                                               Stretch="UniformToFill" Visibility="Collapsed" />
+                                    </Border>
+                                    <TextBlock x:Name="TimelineHoverText" FontSize="11" Margin="2,4,2,2"
+                                               Foreground="{DynamicResource TextBrush}" />
+                                </StackPanel>
+                            </Border>
+                        </Popup>
+                        <!-- The jump chip: it floats above the mark whose handle is
+                             hovered, centred on it and following it as it moves. A
+                             popup, because the strip is a few pixels tall and WPF
+                             cannot draw over the video's own child window. Only one
+                             of the two is ever shown, and it fades out a moment after
+                             the pointer leaves both it and the mark. -->
+                        <Popup x:Name="TrimJumpPopup" Placement="Relative"
+                               PlacementTarget="{Binding ElementName=TrimWaveformCanvas}"
+                               AllowsTransparency="True" StaysOpen="True" Focusable="False">
+                            <Grid x:Name="TrimJumpPanel" Width="44" Height="18">
+                                <Grid.Effect>
+                                    <!-- Colour, not a brush; the chip sits over the
+                                         picture, so it needs its own edge. -->
+                                    <DropShadowEffect Color="Black" BlurRadius="12"
+                                                      ShadowDepth="0" Opacity="0.45" />
+                                </Grid.Effect>
+                                <Button x:Name="TrimStartJumpButton" Style="{StaticResource TrimJumpButtonStyle}"
+                                        Visibility="Collapsed" Click="TrimStartJumpButton_Click"
+                                        ToolTip="Jump to the clip start (Home)"
+                                        MouseEnter="TrimJumpButton_MouseEnter"
+                                        MouseLeave="TrimJumpButton_MouseLeave">
+                                    <TextBlock Text="Start" />
+                                </Button>
+                                <Button x:Name="TrimEndJumpButton" Style="{StaticResource TrimJumpButtonStyle}"
+                                        Visibility="Collapsed" Click="TrimEndJumpButton_Click"
+                                        ToolTip="Jump to the clip end (End)"
+                                        MouseEnter="TrimJumpButton_MouseEnter"
+                                        MouseLeave="TrimJumpButton_MouseLeave">
+                                    <TextBlock Text="End" />
+                                </Button>
+                            </Grid>
+                        </Popup>
+
+                        <!-- Magnified trim readout: while a border is dragged, this
+                             thumbnail shows the waveform around that mark at a detail
+                             the whole-film graph cannot. The timeline itself stays at
+                             whole-film scale, so the border stays under the pointer. -->
+                        <Popup x:Name="TrimZoomPopup" Placement="Relative"
+                               PlacementTarget="{Binding ElementName=TrimWaveformCanvas}"
+                               AllowsTransparency="True" StaysOpen="True" IsHitTestVisible="False">
+                            <Border x:Name="TrimZoomBorder" Background="{DynamicResource PillBrush}"
+                                    BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
+                                    CornerRadius="{DynamicResource ThemeCornerControl}" Padding="6">
+                                <StackPanel>
+                                    <Canvas x:Name="TrimZoomCanvas" Width="360" Height="72"
+                                            ClipToBounds="True" />
+                                    <Grid Margin="2,4,2,0">
+                                        <TextBlock x:Name="TrimZoomLeftText" FontSize="10"
+                                                   Foreground="{DynamicResource TextMutedBrush}"
+                                                   HorizontalAlignment="Left" />
+                                        <TextBlock x:Name="TrimZoomMarkText" FontSize="10" FontWeight="SemiBold"
+                                                   Foreground="{DynamicResource TextBrush}"
+                                                   HorizontalAlignment="Center" />
+                                        <TextBlock x:Name="TrimZoomRightText" FontSize="10"
+                                                   Foreground="{DynamicResource TextMutedBrush}"
+                                                   HorizontalAlignment="Right" />
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+                        </Popup>
+                    </Grid>
+
+                    <Grid Grid.Row="1" Margin="0,1,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <!-- The bar's left edge: the decoder switch, then the
+                             dropped-frame diagnosis beside it, in one row so the
+                             two can never be laid on top of each other. The
+                             decoder sits here rather than in the tools cluster on
+                             the right: it is about how the picture is decoded, not
+                             about what is done to it afterwards, and the left cell
+                             is where the frame counter it reports into lives. -->
+                        <StackPanel Grid.Column="0" Orientation="Horizontal"
+                                    HorizontalAlignment="Left" VerticalAlignment="Center"
+                                    Margin="2,0,0,0">
+                            <Button x:Name="HwdecButton" Style="{StaticResource IconButtonStyle}"
+                                    Content="HW" FontFamily="{StaticResource UiFont}" FontSize="11" FontWeight="Bold"
+                                    Click="HwdecButton_Click" Margin="0,0,8,0"
+                                    ToolTip="Hardware decoding (D3D11VA) · click to decode on the CPU instead" />
+                            <!-- Dropped-frame diagnosis: a headline and the one
+                                 sentence naming what to switch off, in the cell the
+                                 counters used to occupy. Two lines fit inside the
+                                 transport row's own height, so the bar is no taller
+                                 than it was with the counters there. -->
+                            <Border x:Name="DropDiagnosisBox"
+                                    CornerRadius="{DynamicResource ThemeCornerControl}" Padding="10,2,12,2"
+                                    VerticalAlignment="Center"
+                                    Margin="0,0,8,0"
+                                Background="{DynamicResource SurfaceBrush}"
+                                BorderBrush="{DynamicResource BorderSoftBrush}"
+                                BorderThickness="1" Visibility="Collapsed">
+                            <Border.Effect>
+                                <!-- Colour, not a brush; RefreshThemeBrushes repaints it. -->
+                                <DropShadowEffect x:Name="DropDiagnosisGlow" Color="#FFB454"
+                                                  BlurRadius="16" ShadowDepth="0" Opacity="0" />
+                            </Border.Effect>
+                            <!-- One line: the verdict, then the sentence that acts on
+                                 it, in the same colour. The bar has the width, and a
+                                 single line keeps the box inside the transport row. -->
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <TextBlock x:Name="DropHeadlineText" Text="No dropped frames"
+                                           FontSize="10.5" FontWeight="SemiBold"
+                                           VerticalAlignment="Center"
+                                           Foreground="{DynamicResource TextDimBrush}" />
+                                <TextBlock x:Name="DropAdviceText" Text="Playback is smooth"
+                                           FontSize="10.5" VerticalAlignment="Center"
+                                           Margin="8,0,0,0"
+                                           Foreground="{DynamicResource TextMutedBrush}"
+                                           TextTrimming="CharacterEllipsis" MaxWidth="470" />
+                            </StackPanel>
+                            </Border>
+                        </StackPanel>
+
+                        <!-- Centred on the bar, which is what makes the play button sit
+                             on the middle of the picture: the cluster is symmetric - 80 DIP
+                             either side of the play button - so the two star columns put
+                             its centre on the bar's (0.60.12). -->
+                        <StackPanel Grid.Column="1" Orientation="Horizontal"
+                                    HorizontalAlignment="Center" VerticalAlignment="Center">
+                            <!-- Folder order, not a queue: the arrows step through the
+                                 video files beside the one playing and disable at
+                                 either end. Autoplay is a switch on the same list. -->
+                            <Button x:Name="PreviousVideoButton" Style="{StaticResource FolderStepButtonStyle}"
+                                    Content="&#xE100;" Click="PreviousVideoButton_Click" Margin="0,0,10,0"
+                                    ToolTip="Previous video in this folder" />
+                            <!-- The seek pair wears the "10" ring instead of a plain
+                                 arrow: an almost-closed circle (a 50 degree gap behind
+                                 the head) with the step count inside, and the head is a
+                                 filled triangle riding the circle's tangent. Both are
+                                 built from one geometry, mirrored for back, so the pair
+                                 stays symmetric down to the pixel. Line geometry rather
+                                 than an arc segment: the polyline is exact at any DPI and
+                                 the gap and head are just where the points stop. -->
+                            <Button x:Name="BackButton" Style="{StaticResource TransportButtonStyle}"
+                                    Click="BackButton_Click" ToolTip="Back 10 seconds">
+                                <Grid Width="22" Height="22">
+                                    <Path Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                                          StrokeThickness="1.25" StrokeLineJoin="Round"
+                                          StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                          Data="M 4.07,15.00 L 4.46,15.61 L 4.90,16.18 L 5.39,16.71 L 5.93,17.19 L 6.51,17.62 L 7.12,18.00 L 7.77,18.32 L 8.44,18.58 L 9.13,18.78 L 9.84,18.92 L 10.56,18.99 L 11.28,19.00 L 12.00,18.94 L 12.71,18.82 L 13.41,18.63 L 14.08,18.38 L 14.74,18.07 L 15.36,17.71 L 15.94,17.29 L 16.49,16.82 L 16.99,16.30 L 17.44,15.74 L 17.85,15.14 L 18.19,14.51 L 18.48,13.85 L 18.70,13.16 L 18.87,12.46 L 18.97,11.74 L 19.00,11.02 L 18.97,10.30 L 18.87,9.59 L 18.72,8.88 L 18.49,8.20 L 18.21,7.53 L 17.87,6.90 L 17.47,6.30 L 17.02,5.73 L 16.52,5.21 L 15.98,4.74 L 15.40,4.32 L 14.78,3.95 L 14.13,3.64 L 13.45,3.38 L 12.75,3.19 L 12.04,3.07 L 11.33,3.01 L 10.60,3.01 L 9.89,3.08 L 9.18,3.21 L 8.48,3.41 L 7.81,3.66 L 7.16,3.98 L 6.55,4.35 L 5.97,4.78 L 5.43,5.26 L 4.93,5.79 L 4.49,6.35 L 4.10,6.96 L 3.76,7.60 L 3.48,8.26" />
+                                    <Path Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                                          Data="M 3.48,8.26 L 7.36,5.66 L 3.01,3.62 Z" />
+                                    <TextBlock Text="10" FontFamily="{StaticResource UiFont}"
+                                               FontSize="8.5" FontWeight="SemiBold"
+                                               HorizontalAlignment="Center" VerticalAlignment="Center"
+                                               Margin="0,0.5,0,0" />
+                                </Grid>
+                            </Button>
+                            <!-- Two glyphs in one button: the play triangle swings
+                                 out and the pause bars swing in, so a state change
+                                 is a transformation rather than a swap (0.60.53). -->
+                            <Button x:Name="PlayPauseButton" Style="{StaticResource PlayButtonStyle}"
+                                    Click="PlayPauseButton_Click" Margin="8,0"
+                                    ToolTip="Play/Pause (Space)">
+                                <Grid>
+                                    <!-- The shell's own pair. -->
+                                    <Grid x:Name="IconPlayGlyphs">
+                                        <TextBlock x:Name="PlayGlyph" Text="&#xE768;" />
+                                        <TextBlock x:Name="PauseGlyph" Text="&#xE769;" Opacity="0" />
+                                    </Grid>
+                                    <!-- A look with a mark of its own swaps the pair
+                                         for it (0.60.79): the same crossfade, so the
+                                         state change is still a transformation. -->
+                                    <Grid x:Name="LookPlayGlyphs" Visibility="Collapsed">
+                                        <Path x:Name="LookPlayGlyph" Data="{StaticResource LookPlayGeometry}"
+                                              Width="22" Height="22" Stretch="Uniform" Opacity="1"
+                                              Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                                              HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                        <Path x:Name="LookPauseGlyph" Data="{StaticResource LookPauseGeometry}"
+                                              Width="22" Height="22" Stretch="Uniform" Opacity="0"
+                                              Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                                              HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                    </Grid>
+                                </Grid>
+                            </Button>
+                            <Button x:Name="ForwardButton" Style="{StaticResource TransportButtonStyle}"
+                                    Click="ForwardButton_Click" ToolTip="Forward 10 seconds">
+                                <Grid Width="22" Height="22">
+                                    <Path Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                                          StrokeThickness="1.25" StrokeLineJoin="Round"
+                                          StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                          Data="M 17.93,15.00 L 17.54,15.61 L 17.10,16.18 L 16.61,16.71 L 16.07,17.19 L 15.49,17.62 L 14.88,18.00 L 14.23,18.32 L 13.56,18.58 L 12.87,18.78 L 12.16,18.92 L 11.44,18.99 L 10.72,19.00 L 10.00,18.94 L 9.29,18.82 L 8.59,18.63 L 7.92,18.38 L 7.26,18.07 L 6.64,17.71 L 6.06,17.29 L 5.51,16.82 L 5.01,16.30 L 4.56,15.74 L 4.15,15.14 L 3.81,14.51 L 3.52,13.85 L 3.30,13.16 L 3.13,12.46 L 3.03,11.74 L 3.00,11.02 L 3.03,10.30 L 3.13,9.59 L 3.28,8.88 L 3.51,8.20 L 3.79,7.53 L 4.13,6.90 L 4.53,6.30 L 4.98,5.73 L 5.48,5.21 L 6.02,4.74 L 6.60,4.32 L 7.22,3.95 L 7.87,3.64 L 8.55,3.38 L 9.25,3.19 L 9.96,3.07 L 10.67,3.01 L 11.40,3.01 L 12.11,3.08 L 12.82,3.21 L 13.52,3.41 L 14.19,3.66 L 14.84,3.98 L 15.45,4.35 L 16.03,4.78 L 16.57,5.26 L 17.07,5.79 L 17.51,6.35 L 17.90,6.96 L 18.24,7.60 L 18.52,8.26" />
+                                    <Path Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                                          Data="M 18.52,8.26 L 14.64,5.66 L 18.99,3.62 Z" />
+                                    <TextBlock Text="10" FontFamily="{StaticResource UiFont}"
+                                               FontSize="8.5" FontWeight="SemiBold"
+                                               HorizontalAlignment="Center" VerticalAlignment="Center"
+                                               Margin="0,0.5,0,0" />
+                                </Grid>
+                            </Button>
+                            <Button x:Name="NextVideoButton" Style="{StaticResource FolderStepButtonStyle}"
+                                    Content="&#xE101;" Click="NextVideoButton_Click" Margin="10,0,0,0"
+                                    ToolTip="Next video in this folder" />
+                        </StackPanel>
+
+                        <!-- The right corner holds the mode switches. Autoplay is one of
+                             them, and sitting here instead of inside the transport
+                             cluster keeps that cluster symmetric: the star columns put
+                             this column's left edge exactly where the centred cluster
+                             ends, so AUTO still reads beside the folder arrows without
+                             pushing the play button ~35 DIP off the bar's centre
+                             (0.60.12). -->
+                        <Button x:Name="AutoplayButton" Style="{StaticResource IconButtonStyle}"
+                                Grid.Column="2" Width="Auto" Height="30" Margin="10,0,0,0"
+                                HorizontalAlignment="Left" VerticalAlignment="Center"
+                                FontFamily="{StaticResource UiFont}" FontSize="10" FontWeight="SemiBold"
+                                Click="AutoplayButton_Click"
+                                ToolTip="Autoplay off: the next video in this folder does not start by itself">
+                            <TextBlock x:Name="AutoplayLabel" Text="AUTO" Margin="7,0"
+                                       VerticalAlignment="Center" />
+                        </Button>
+                        <StackPanel Grid.Column="2" Orientation="Horizontal"
+                                    HorizontalAlignment="Right" VerticalAlignment="Center">
+                            <!-- Trim Mode only: a labelled button to its left, so the
+                                 scissors stays the mode toggle and this one spells out
+                                 what it does. Hidden entirely outside Trim Mode. -->
+                            <Button x:Name="TrimExportButton" Style="{StaticResource IconButtonStyle}"
+                                    Width="Auto" Height="32" Margin="0,0,4,0"
+                                    FontFamily="{StaticResource UiFont}" FontSize="12" FontWeight="SemiBold"
+                                    Visibility="Collapsed" Click="TrimExportButton_Click"
+                                    ToolTip="Export the trimmed clip">
+                                <TextBlock Text="Export Clip" Margin="10,0"
+                                           VerticalAlignment="Center" />
+                            </Button>
+                            <Button x:Name="TrimButton" Style="{StaticResource IconButtonStyle}" Width="32" Height="32"
+                                    Margin="0,0,2,0" Click="TrimButton_Click"
+                                    ToolTip="Trim / clip (C)">
+                                <Button.Content>
+                                    <TextBlock x:Name="TrimIcon" FontFamily="{StaticResource IconFont}" Text="&#xE8C6;"
+                                               FontSize="16" Foreground="{DynamicResource TextMutedBrush}"
+                                               HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                </Button.Content>
+                            </Button>
+                            <!-- Appearance sits beside the party chip: both are chrome that
+                                 changes the player rather than the film. A palette glyph in
+                                 the same toned-down white the party chip rests at, so the three
+                                 read as one row of glyph buttons. The window it opens owns the
+                                 theme list; this button holds no state. -->
+                            <Button x:Name="ThemeButton" Style="{StaticResource IconButtonStyle}"
+                                    Width="32" Height="32" Margin="0,0,2,0"
+                                    Click="ThemeButton_Click"
+                                    ToolTip="Appearance · theme and colours for the whole player">
+                                <TextBlock x:Name="ThemeIcon" FontFamily="{StaticResource IconFont}"
+                                           Text="&#xE790;" FontSize="16"
+                                           Foreground="{DynamicResource TextMutedBrush}"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Button>
+                            <!-- The party chip sits to the right of the scissors, so
+                                 Trim Mode reads Export Clip · scissors · Party. -->
+                            <Button x:Name="ShareButton" Style="{StaticResource IconButtonStyle}"
+                                    Width="Auto" Height="32" Margin="8,0,2,0"
+                                    FontFamily="{StaticResource UiFont}" FontSize="10" FontWeight="SemiBold"
+                                    Click="ShareButton_Click"
+                                    ToolTip="Start a watch party · this video to the other PCs on the local network">
+                                <!-- The chip inside the button is the party indicator: it
+                                     turns red and shows LIVE while this PC serves the film,
+                                     and blue WATCHING while it plays someone else's party, so
+                                     an active party is visible with the panel closed. Idle the
+                                     button is the people glyph alone - the word only appears
+                                     while a party is actually running, because that is state
+                                     rather than the button's name. -->
+                                <Border x:Name="ShareBadge" CornerRadius="{DynamicResource ThemeCornerControl}" Padding="8,4"
+                                        Margin="-6,0" Background="Transparent">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Border x:Name="ShareLiveDot" Width="7" Height="7" CornerRadius="{DynamicResource ThemeCornerControl}"
+                                                Background="{DynamicResource DangerBrush}" Margin="0,0,5,0"
+                                                VerticalAlignment="Center" Visibility="Collapsed" />
+                                        <TextBlock x:Name="ShareIcon" FontFamily="{StaticResource IconFont}"
+                                                   Text="&#xE716;" FontSize="16" VerticalAlignment="Center" />
+                                        <TextBlock x:Name="ShareLabel" Text="SHARE" Margin="6,0,0,0"
+                                                   VerticalAlignment="Center" Visibility="Collapsed" />
+                                    </StackPanel>
+                                </Border>
+                            </Button>
+                            <Button x:Name="MuteButton" Style="{StaticResource IconButtonStyle}"
+                                    Content="&#xE767;" Click="MuteButton_Click" ToolTip="Mute (M)" />
+                            <!-- Volume bar with a permanent readout: the percentage pill
+                                 sits where the thumb would be and follows the level, so
+                                 the slider always reads its value instead of showing a dot.
+                                 Track and fill are drawn here, so the fill runs edge to edge
+                                 instead of stopping short where the thumb sits. -->
+                            <!-- The wheel handler lives on the host, not on the
+                                 slider: the readout pill is a sibling drawn over
+                                 the track, and a wheel over it never reaches the
+                                 slider at all, so the bar used to stop the moment
+                                 the level brought the pill under the pointer
+                                 (2026-11-30). -->
+                            <Grid x:Name="VolumeHost" Margin="4,0,8,0" VerticalAlignment="Center"
+                                  PreviewMouseWheel="VolumeSlider_MouseWheel">
+                                <Border Height="4" CornerRadius="2"
+                                        Background="{DynamicResource Surface3Brush}"
+                                        VerticalAlignment="Center" IsHitTestVisible="False" />
+                                <Border x:Name="VolumeFill" Height="4" CornerRadius="2"
+                                        Background="{DynamicResource AccentBrush}" Width="0"
+                                        HorizontalAlignment="Left" VerticalAlignment="Center"
+                                        IsHitTestVisible="False" />
+                                <Slider x:Name="VolumeSlider" Style="{StaticResource VolumeSliderStyle}"
+                                        Minimum="0" Maximum="150" Value="100"
+                                        IsMoveToPointEnabled="True" ValueChanged="VolumeSlider_ValueChanged" />
+                                <!-- Fixed width: a readout that grew with its digits used to change
+                                     the pill's own measured width, so its position fed back on
+                                     itself and drifted away from the level at high values.
+                                     The pill stands where the thumb would be, so it is hit-test
+                                     visible and grips the level itself: left transparent, a
+                                     press anywhere inside the pill fell through to the track
+                                     under it and jumped the volume to that point, which made a
+                                     slightly-off grab impossible (2026-11-30). The cursor stays
+                                     the hand every other pill wears: the horizontal-resize
+                                     arrow a drag grip would suggest is drawn by Windows at its
+                                     own size and swallowed the 38 px pill whole (2026-11-30). -->
+                                <Border x:Name="VolumeValuePill" Width="38" Background="{DynamicResource PillBrush}"
+                                        BorderBrush="{DynamicResource BorderBrush}"
+                                        BorderThickness="1" CornerRadius="{DynamicResource ThemeCornerControl}"
+                                        HorizontalAlignment="Left" VerticalAlignment="Center"
+                                        Cursor="Hand"
+                                        MouseLeftButtonDown="VolumeValuePill_MouseLeftButtonDown"
+                                        MouseMove="VolumeValuePill_MouseMove"
+                                        MouseLeftButtonUp="VolumeValuePill_MouseLeftButtonUp">
+                                    <TextBlock x:Name="VolumeValueText" FontSize="10" FontWeight="SemiBold"
+                                               Foreground="{DynamicResource TextMutedBrush}" Text="100%"
+                                               HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                </Border>
+                            </Grid>
+                            <Button x:Name="SubtitleButton" Style="{StaticResource IconButtonStyle}"
+                                    Content="&#xE8D2;" Click="SubtitleButton_Click" ToolTip="Subtitles (S)" />
+                        </StackPanel>
+                    </Grid>
+                </Grid>
+            </Border>
+
+            <!-- The tour layer is not here: it lives in a borderless window of its
+                 own, built in code when the tour is due (StartTourAsync). It has to
+                 be a top-level window because mpv's child window is an HwndHost and
+                 paints over the WPF tree whatever the z-order (2026-11-26), and it
+                 cannot be a Popup: on a 150 % desktop a popup's window came out
+                 shorter than the layer it carried and ignored SetWindowPos
+                 (measured 2026-11-28, 2560x1080 DIP for a 2560x1392 DIP layer). -->
+        </Grid>
+    </Border>
+</Window>
