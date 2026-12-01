@@ -28,10 +28,13 @@ removed, and no analytics of any kind.
 
 ## Download
 
+This repository is the player's download page, not its source: it carries the releases and the notes,
+and the player's code is not published here.
+
 Get the installer or the portable zip from the **[latest release](../../releases/latest)**. Both are
-listed with their sizes and SHA-256 values, so you can check exactly what you downloaded. The same
-files, the release notes for each beta and a gallery of stills are on the website,
-**<https://savitar-player.pages.dev>**.
+listed with their sizes, and their SHA-256 is in `SHA256SUMS.txt` on that same release, so you can
+check exactly what you downloaded (`sha256sum -c SHA256SUMS.txt`). The same files, the release notes
+for each beta and a gallery of stills are on the website, **<https://savitar-player.pages.dev>**.
 
 - **Installer** — needs no administrator password, installs for the current user, and offers
   *Install for all users* if you would rather it went to Program Files.
