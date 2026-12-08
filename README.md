@@ -36,6 +36,10 @@ listed with their sizes, and their SHA-256 is in `SHA256SUMS.txt` on that same r
 check exactly what you downloaded (`sha256sum -c SHA256SUMS.txt`). The same files, the release notes
 for each beta and a gallery of stills are on the website, **<https://savitar-player.pages.dev>**.
 
+[**Discord**](https://discord.gg/g5HzuXYPAs) for help, release pings and film talk ·
+[**Ko-fi**](https://ko-fi.com/savitarmedia) if you want to leave a tip, which buys nothing but is
+appreciated.
+
 - **Installer** — needs no administrator password, installs for the current user, and offers
   *Install for all users* if you would rather it went to Program Files.
 - **Portable zip** — unpack it anywhere and run `SavitarPlayer.exe`. Nothing to install.
@@ -56,7 +60,6 @@ want it. Automatic subtitles and translation are a separate pack, also fetched o
 
 ## Support
 
-- **Community:** [Discord](https://discord.gg/g5HzuXYPAs)
 - **Bug reports:** [the reports tracker](../../../savitar-player-reports/issues)
 - **The player's own Report a bug button** attaches the build and the log, with your file names already
   removed, and nothing about you leaves the machine.
