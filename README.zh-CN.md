@@ -21,6 +21,10 @@ Savitar Player 把大多数播放器丢给第二个程序的事情同时做掉�
 而且它会如实告诉你它在做什么：实时掉帧计数，卡顿时只给一条具体建议；错误报告会带上你的构建和
 日志，文件名已经删掉；没有任何数据分析。
 
+![Savitar Player 播放影片并打开侧边栏](https://savitar-player.pages.dev/assets/player-main.jpg)
+
+![Savitar Player 的剪辑模式](https://savitar-player.pages.dev/assets/player-trim.jpg)
+
 ## 下载
 
 这个仓库是播放器的下载页，不是它的源码：这里放着发布版本和更新说明，播放器的代码不在这里发布。
@@ -39,6 +43,17 @@ Savitar Player 把大多数播放器丢给第二个程序的事情同时做掉�
 
 下载目前还没有代码签名，所以 Windows SmartScreen 第一次会警告。把哈希和公布的值对一下，你就确切知道
 手里是什么。
+
+## 校验下载
+
+下载文件还没有证书签名，所以第一次运行时 Windows SmartScreen 会警告。请先自己检查文件：
+
+1. 从文件所在同一个版本下载 `SHA256SUMS.txt`。
+2. 在 PowerShell 中运行 `Get-FileHash .\SavitarPlayer-<version>-setup.exe -Algorithm SHA256`
+   （zip 文件就换成 zip 的名字），把结果和 `SHA256SUMS.txt` 中对应的一行比较。
+3. 想要第二意见的话，可以把文件上传到 [VirusTotal](https://www.virustotal.com/)。新的未签名版本常
+   会被一些标记所有未签名文件的扫描器报一到三个警告；SHA-256 对得上，就证明你拿到的是我们发布的
+   文件。
 
 ## 压缩包里有什么
 
@@ -63,10 +78,12 @@ Savitar Player 把大多数播放器丢给第二个程序的事情同时做掉�
 
 ## 你的电脑需要
 
-- Windows 11，或 64 位的 Windows 10。仅 x64。
+- Windows 11，或 1607 及以上版本的 64 位 Windows 10。仅 x64。
 - 支持 DirectX 11 的显卡和较新的驱动。
 - 8 GB 内存。
 - 约 700 MB 可用磁盘空间。
+
+不需要其他东西：它使用的 .NET 运行时和 Visual C++ 运行时都随播放器目录一起提供，所以无需下载 .NET，也无需安装任何运行库。
 
 较重的画面功能都是可选的，而且从不自行开启：帧生成在任何支持 Vulkan 1.2 的显卡上都能运行，它需要的
 备选计算包会在你需要时由播放器自己下载。自动字幕和翻译是单独的包，同样按需获取。
@@ -88,12 +105,12 @@ Savitar Player 把大多数播放器丢给第二个程序的事情同时做掉�
 - **Smooth motion 没有效果。** 帧生成需要支持 Vulkan 1.2 的显卡；画面下方的计数器会说明机器在做什么，
   Quality 卡片会说明有没有生成器在运行。
 - **直接从 zip 里运行。** 先解压：从压缩包内部运行的播放器无法在自己旁边写文件。
-- **重新开始。** 退出后删除 `%LOCALAPPDATA%\SavitarPlayer\` 会重置偏好、日志和包；已安装的程序在卸载
-  前不受影响。
+- **重新开始。** 设置 → RESET → *Reset to defaults & clear data* 会恢复全新安装并删除日志、缓存和已下载的包；*Delete compute pack* 只删除计算包。手动删除 `%LOCALAPPDATA%\SavitarPlayer\` 也能达到同样效果；已安装的程序在卸载前不受影响。
 
 ## 支持
 
 - **错误报告：** [报告追踪库](../../../savitar-player-reports/issues)
+- **本仓库的 Issues 已关闭。** 这里只放发布版本；请使用上面的报告追踪库或播放器里的按钮。
 - **播放器自带的 Report a bug 按钮** 会附上构建和日志，文件名已删除，关于你的任何信息都不会离开这台
   电脑。
 

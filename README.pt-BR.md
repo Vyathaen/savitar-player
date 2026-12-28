@@ -29,6 +29,10 @@ E ele diz a verdade sobre o que está fazendo: um contador de quadros perdidos a
 concreta quando a imagem sofre, um relato de bug que leva seu build e seu log com os nomes de arquivo
 já removidos, e nenhuma análise.
 
+![Savitar Player reproduzindo um filme com a barra lateral aberta](https://savitar-player.pages.dev/assets/player-main.jpg)
+
+![Modo de corte no Savitar Player](https://savitar-player.pages.dev/assets/player-trim.jpg)
+
 ## Baixar
 
 Este repositório é a página de download do player, não o código-fonte: ele carrega as versões e as
@@ -49,6 +53,18 @@ bem-vinda.
 
 O download ainda não é assinado, então o Windows SmartScreen vai avisar na primeira vez. Compare o hash
 com o publicado e você sabe exatamente o que tem.
+
+## Verifique o seu download
+
+O download ainda não tem assinatura de certificado, então o Windows SmartScreen avisa na primeira vez
+que você executa. Confira o arquivo você mesmo antes:
+
+1. Baixe o `SHA256SUMS.txt` da mesma versão do arquivo.
+2. No PowerShell, execute `Get-FileHash .\SavitarPlayer-<version>-setup.exe -Algorithm SHA256` (para
+   o zip, use o nome do zip) e compare o resultado com a linha correspondente no `SHA256SUMS.txt`.
+3. Se quiser uma segunda opinião, envie o arquivo para o [VirusTotal](https://www.virustotal.com/). Um
+   build novo sem assinatura costuma receber de um a três avisos de scanners que sinalizam qualquer
+   arquivo não assinado; o SHA-256 igual é o que prova que você tem o arquivo que publicamos.
 
 ## O que tem na pasta
 
@@ -73,10 +89,12 @@ modo que o zip portátil e uma instalação compartilham as mesmas preferências
 
 ## O que o seu PC precisa
 
-- Windows 11, ou Windows 10 64 bits. Só x64.
+- Windows 11, ou Windows 10 64 bits a partir da versão 1607. Só x64.
 - Uma GPU com suporte a DirectX 11 e driver atualizado.
 - 8 GB de RAM.
 - Cerca de 700 MB de espaço livre.
+
+Nada mais é necessário: o runtime do .NET e o do Visual C++ que ele usa viajam na pasta do player, então não há download do .NET nem redistribuível para instalar.
 
 Os recursos de imagem mais pesados são opcionais e nunca se ligam sozinhos: a geração de quadros roda
 em qualquer placa Vulkan 1.2, e o pacote de computação alternativo para ela é baixado de dentro do
@@ -102,12 +120,12 @@ player se você quiser. Legendas automáticas e tradução são um pacote separa
   abaixo da imagem diz o que a máquina está fazendo e o cartão Quality diz se há gerador ativo.
 - **Rodar de dentro do zip.** Descompacte primeiro: um player aberto de dentro do arquivo não consegue
   gravar ao lado de si mesmo.
-- **Começar de novo.** Fechar e apagar `%LOCALAPPDATA%\SavitarPlayer\` reinicia preferências, log e
-  pacotes; o programa instalado continua intacto até você desinstalar.
+- **Começar de novo.** Preferências → RESET → *Reset to defaults & clear data* restaura uma instalação nova e remove logs, caches e pacotes baixados; *Delete compute pack* remove só o pacote de computação. Apagar `%LOCALAPPDATA%\SavitarPlayer\` faz o mesmo à mão; o programa instalado continua intacto até você desinstalar.
 
 ## Suporte
 
 - **Relatos de bug:** [o repositório de relatos](../../../savitar-player-reports/issues)
+- **As Issues deste repositório estão fechadas.** Ele só carrega versões; use o repositório de relatos acima ou o botão do player.
 - **O botão Report a bug do próprio player** anexa o build e o log, com os seus nomes de arquivo já
   removidos, e nada sobre você sai da máquina.
 

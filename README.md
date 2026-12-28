@@ -29,6 +29,10 @@ And it tells you the truth about what it is doing: a live drop counter with one 
 when the picture struggles, a bug report that carries your build and log with your file names already
 removed, and no analytics of any kind.
 
+![Savitar Player playing a film with the sidebar open](https://savitar-player.pages.dev/assets/player-main.jpg)
+
+![Trim Mode in Savitar Player](https://savitar-player.pages.dev/assets/player-trim.jpg)
+
 ## Download
 
 This repository is the player's download page, not its source: it carries the releases and the notes,
@@ -49,6 +53,18 @@ appreciated.
 
 The download is not code-signed yet, so Windows SmartScreen will warn you the first time. Check the
 hash against the published one and you know precisely what you have.
+
+## Verify your download
+
+The download is not signed with a certificate yet, so Windows SmartScreen warns the first time you
+run it. Check the file yourself first:
+
+1. Download `SHA256SUMS.txt` from the same release as the file.
+2. In PowerShell, run `Get-FileHash .\SavitarPlayer-<version>-setup.exe -Algorithm SHA256` (use the zip
+   name for the zip) and compare the result with the matching line in `SHA256SUMS.txt`.
+3. For a second opinion, upload the file to [VirusTotal](https://www.virustotal.com/). A new unsigned
+   build often gets one to three warnings from scanners that flag any unsigned file; the matching
+   SHA-256 is what proves you have the file we published.
 
 ## What is in the folder
 
@@ -73,10 +89,13 @@ so the portable zip and an installed copy share one set of preferences.
 
 ## What your PC needs
 
-- Windows 11, or Windows 10 64-bit. x64 only.
+- Windows 11, or Windows 10 64-bit from version 1607. x64 only.
 - A GPU with DirectX 11 support and a current driver.
 - 8 GB of RAM.
 - About 700 MB of free disk space.
+
+Nothing else is needed: the .NET runtime and the Visual C++ runtime it links travel in the player's
+own folder, so there is no .NET download and no redistributable to install.
 
 The heavier picture features are optional and never switch themselves on: frame generation runs on any
 Vulkan 1.2 card, and the alternative compute pack for it is downloaded from inside the player if you
@@ -103,12 +122,12 @@ want it. Automatic subtitles and translation are a separate pack, also fetched o
   picture says what the machine is doing, and the Quality card says whether a generator is running.
 - **Running it from inside the zip.** Unpack it first and run it from a folder of its own: a player
   started from inside the archive cannot write the files it needs beside itself.
-- **Starting over.** Quitting and deleting `%LOCALAPPDATA%\SavitarPlayer\` resets preferences, log and
-  packs; the installed program stays untouched until it is uninstalled.
+- **Starting over.** Preferences → RESET → *Reset to defaults & clear data* restores a fresh install and removes logs, caches and downloaded packs; *Delete compute pack* removes only the compute pack. Deleting `%LOCALAPPDATA%\SavitarPlayer\` does the same by hand; the installed program stays untouched until it is uninstalled.
 
 ## Support
 
 - **Bug reports:** [the reports tracker](../../../savitar-player-reports/issues)
+- **Issues on this repository are closed.** It only carries releases; use the reports tracker above or the player's own button.
 - **The player's own Report a bug button** attaches the build and the log, with your file names already
   removed, and nothing about you leaves the machine.
 

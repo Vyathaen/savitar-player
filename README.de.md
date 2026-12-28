@@ -29,6 +29,10 @@ Und er sagt dir die Wahrheit darüber, was er tut: ein Live-Zähler für verworf
 einem konkreten Vorschlag, wenn das Bild nicht mitkommt, eine Fehlermeldung, die Build und Log
 mitschickt — Dateinamen vorher entfernt — und keinerlei Analyse.
 
+![Savitar Player spielt einen Film mit geöffneter Seitenleiste](https://savitar-player.pages.dev/assets/player-main.jpg)
+
+![Trim-Modus in Savitar Player](https://savitar-player.pages.dev/assets/player-trim.jpg)
+
 ## Download
 
 Dieses Repository ist die Downloadseite des Players, nicht sein Quellcode: Es enthält die Releases
@@ -50,6 +54,19 @@ wird aber geschätzt.
 
 Der Download ist noch nicht signiert, deshalb warnt Windows SmartScreen beim ersten Mal. Prüf den Hash
 gegen den veröffentlichten und du weißt genau, was du hast.
+
+## Download prüfen
+
+Der Download ist noch nicht mit einem Zertifikat signiert, deshalb warnt Windows SmartScreen beim
+ersten Start. Prüfe die Datei vorher selbst:
+
+1. Lade `SHA256SUMS.txt` aus demselben Release wie die Datei herunter.
+2. Führe in PowerShell `Get-FileHash .\SavitarPlayer-<version>-setup.exe -Algorithm SHA256` aus (bei
+   der Zip den Zip-Namen) und vergleiche das Ergebnis mit der passenden Zeile in `SHA256SUMS.txt`.
+3. Für eine zweite Meinung kannst du die Datei bei [VirusTotal](https://www.virustotal.com/) hochladen.
+   Ein neuer, unsignierter Build bekommt dort oft ein bis drei Warnungen von Scannern, die jede
+   unsignierte Datei melden; der passende SHA-256-Wert beweist, dass du die Datei hast, die wir
+   veröffentlicht haben.
 
 ## Was im Ordner liegt
 
@@ -74,10 +91,12 @@ portable Zip und installierte Kopie dieselben Einstellungen nutzen.
 
 ## Was dein PC braucht
 
-- Windows 11 oder Windows 10 64-Bit. Nur x64.
+- Windows 11 oder Windows 10 64-Bit ab Version 1607. Nur x64.
 - Eine GPU mit DirectX-11-Unterstützung und aktuellem Treiber.
 - 8 GB Arbeitsspeicher.
 - Etwa 700 MB freien Speicherplatz.
+
+Sonst ist nichts nötig: Die .NET-Laufzeit und die Visual-C++-Laufzeit, die sie verwendet, liegen im Ordner des Players. Du musst also kein .NET herunterladen und kein Redistributable installieren.
 
 Die schwereren Bildfunktionen sind optional und schalten sich nie selbst ein: Frame-Erzeugung läuft
 auf jeder Vulkan-1.2-Karte, und das alternative Compute-Paket dafür lädt der Player auf Wunsch selbst
@@ -104,12 +123,12 @@ herunter. Automatische Untertitel und Übersetzung sind ein eigenes Paket, ebenf
   Bild sagt, was die Maschine tut, und die Quality-Karte sagt, ob ein Generator läuft.
 - **Start direkt aus der Zip.** Entpacke sie vorher und starte aus einem eigenen Ordner: ein Player,
   der aus dem Archiv heraus läuft, kann die Dateien nicht schreiben, die er neben sich braucht.
-- **Neu anfangen.** Player beenden und `%LOCALAPPDATA%\SavitarPlayer\` löschen setzt Einstellungen, Log
-  und Pakete zurück; das installierte Programm bleibt bis zur Deinstallation unberührt.
+- **Neu anfangen.** Einstellungen → RESET → *Reset to defaults & clear data* stellt eine frische Installation wieder her und entfernt Logs, Caches und heruntergeladene Pakete; *Delete compute pack* entfernt nur das Compute-Paket. Das Löschen von `%LOCALAPPDATA%\SavitarPlayer\` erledigt dasselbe von Hand; das installierte Programm bleibt bis zur Deinstallation unberührt.
 
 ## Support
 
 - **Fehlerberichte:** [der Reports-Tracker](../../../savitar-player-reports/issues)
+- **Issues in diesem Repository sind geschlossen.** Es enthält nur Releases; nutze den Reports-Tracker oben oder den Knopf im Player.
 - **Der eigene Report-a-bug-Knopf im Player** schickt Build und Log mit, deine Dateinamen vorher
   entfernt, und nichts über dich verlässt den Rechner.
 
