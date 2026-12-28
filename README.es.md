@@ -9,7 +9,7 @@ ventas encubiertas: todas las funciones abiertas a todo el mundo, en Windows 10 
 Savitar Player hace lo que la mayoría de los reproductores dejan a un segundo programa, a la vez y con
 la película en marcha:
 
-- **Movimiento fluido**: fotogramas generados en tiempo real, para que una película de 24 fps se mueva
+- **Frame Generation**: fotogramas generados en tiempo real, para que una película de 24 fps se mueva
   con la claridad de una tasa mayor, sin ese aspecto de telenovela.
 - **Imagen más nítida y limpia**: escalado, debanding y dithering donde ayudan, a la resolución propia
   de la película en lugar del compromiso que el reproductor elige por ti.
@@ -120,9 +120,8 @@ aparte, también bajo petición.
   en `%LOCALAPPDATA%\SavitarPlayer\` (`app.log`, `diagnostics.txt`, `dumps\` si mpv se cerró solo).
 - **Una segunda copia del reproductor.** Dos ventanas pueden abrir películas distintas a la vez; el
   ajuste está en Ajustes → PLAYBACK → *Open multiple instances*.
-- **Smooth motion no hace nada.** La generación de fotogramas necesita una tarjeta Vulkan 1.2; el
-  contador bajo la imagen dice qué está haciendo la máquina y la tarjeta Quality dice si hay un
-  generador en marcha.
+- **Frame Generation no hace nada.** Necesita una tarjeta Vulkan 1.2; el contador bajo la imagen dice
+  qué está haciendo la máquina y la tarjeta Quality dice si hay un generador en marcha.
 - **Ejecutarlo desde dentro del zip.** Descomprímelo primero y ejecútalo desde su propia carpeta: un
   reproductor abierto desde dentro del archivo no puede escribir los archivos que necesita a su lado.
 - **Empezar de cero.** Ajustes → RESET → *Reset to defaults & clear data* restaura una instalación nueva y elimina logs, cachés y paquetes descargados; *Delete compute pack* elimina solo el paquete de cómputo. Borrar `%LOCALAPPDATA%\SavitarPlayer\` hace lo mismo a mano; el programa instalado sigue intacto hasta que lo desinstales.

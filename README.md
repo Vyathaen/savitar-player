@@ -9,7 +9,7 @@ feature open to everyone, on Windows 10 and 11, x64.
 Savitar Player does the things most players leave to a second program, at the same time and while the
 film keeps playing:
 
-- **Smooth motion** — frames generated in real time, so a 24 fps film moves with the clarity of a
+- **Frame Generation** — frames generated in real time, so a 24 fps film moves with the clarity of a
   higher frame rate, without the soap-opera smear.
 - **Sharper, cleaner picture** — upscaling, debanding and dithering applied where they help, at the
   film's own resolution rather than a compromise the player picks for you.
@@ -118,8 +118,8 @@ want it. Automatic subtitles and translation are a separate pack, also fetched o
   in `%LOCALAPPDATA%\SavitarPlayer\` (`app.log`, `diagnostics.txt`, `dumps\` for an mpv crash).
 - **A second copy of the player.** Two windows can open different films at once; the setting is
   Preferences → PLAYBACK → *Open multiple instances*.
-- **Smooth motion does nothing.** Frame generation needs a Vulkan 1.2 card; the drop counter under the
-  picture says what the machine is doing, and the Quality card says whether a generator is running.
+- **Frame Generation does nothing.** It needs a Vulkan 1.2 card; the drop counter under the picture
+  says what the machine is doing, and the Quality card says whether a generator is running.
 - **Running it from inside the zip.** Unpack it first and run it from a folder of its own: a player
   started from inside the archive cannot write the files it needs beside itself.
 - **Starting over.** Preferences → RESET → *Reset to defaults & clear data* restores a fresh install and removes logs, caches and downloaded packs; *Delete compute pack* removes only the compute pack. Deleting `%LOCALAPPDATA%\SavitarPlayer\` does the same by hand; the installed program stays untouched until it is uninstalled.

@@ -9,7 +9,7 @@ tentativa de venda — todo recurso aberto para todo mundo, no Windows 10 e 11, 
 O Savitar Player faz o que a maioria dos players deixa para um segundo programa, ao mesmo tempo e com
 o filme rodando:
 
-- **Movimento suave** — quadros gerados em tempo real, para um filme de 24 fps se mover com a clareza
+- **Frame Generation** — quadros gerados em tempo real, para um filme de 24 fps se mover com a clareza
   de uma taxa maior, sem aquele aspecto de novela.
 - **Imagem mais nítida e limpa** — upscaling, debanding e dithering onde ajudam, na resolução do próprio
   filme em vez do meio-termo que o player escolhe por você.
@@ -116,8 +116,8 @@ player se você quiser. Legendas automáticas e tradução são um pacote separa
   estão em `%LOCALAPPDATA%\SavitarPlayer\` (`app.log`, `diagnostics.txt`, `dumps\` se o mpv caiu).
 - **Uma segunda cópia do player.** Duas janelas podem abrir filmes diferentes ao mesmo tempo; o ajuste
   fica em Preferências → PLAYBACK → *Open multiple instances*.
-- **Smooth motion não faz nada.** A geração de quadros precisa de uma placa Vulkan 1.2; o contador
-  abaixo da imagem diz o que a máquina está fazendo e o cartão Quality diz se há gerador ativo.
+- **Frame Generation não faz nada.** Precisa de uma placa Vulkan 1.2; o contador abaixo da imagem diz
+  o que a máquina está fazendo e o cartão Quality diz se há gerador ativo.
 - **Rodar de dentro do zip.** Descompacte primeiro: um player aberto de dentro do arquivo não consegue
   gravar ao lado de si mesmo.
 - **Começar de novo.** Preferências → RESET → *Reset to defaults & clear data* restaura uma instalação nova e remove logs, caches e pacotes baixados; *Delete compute pack* remove só o pacote de computação. Apagar `%LOCALAPPDATA%\SavitarPlayer\` faz o mesmo à mão; o programa instalado continua intacto até você desinstalar.
